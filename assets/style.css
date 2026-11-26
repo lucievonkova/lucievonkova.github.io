@@ -255,3 +255,15 @@ h1, h2, p { margin: 0; }
   .hero-frame::after { display: none; }
   .hero-frame .hero-txt { position: static; padding: 28px 20px 36px; text-shadow: none; }
 }
+
+/* Úvodní stránka: jméno jen v horní liště, fotka začíná pod ní */
+.hero { padding-top: 84px; }
+.hero-frame > img { max-height: calc(100svh - 84px); }
+.hero-frame::after { display: none; }
+.hero-txt { display: none; }
+@media (max-width: 760px) { .hero { padding-top: 64px; } }
+
+/* Větší jméno v horní liště */
+.logo { font-size: 28px; white-space: nowrap; }
+@media (max-width: 760px) { .logo { font-size: 20px; white-space: nowrap; } }
+@media (max-width: 400px) { .logo { font-size: 18px; } .nav .links { gap: 12px; } .nav .links a { letter-spacing: .06em; } }
