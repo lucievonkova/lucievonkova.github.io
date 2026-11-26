@@ -1,10 +1,10 @@
 ---
 image: /media/foto-01.jpg
-title: "29"
+title: "30"
 rok: ""
 misto: ""
 serie: ""
-poradi: 29
+poradi: 30
 pomer: 0.7500
 uvodni: false
 ---

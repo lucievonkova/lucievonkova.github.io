@@ -263,7 +263,10 @@ h1, h2, p { margin: 0; }
 .hero-txt { display: none; }
 @media (max-width: 760px) { .hero { padding-top: 64px; } }
 
-/* Větší jméno v horní liště */
-.logo { font-size: 28px; white-space: nowrap; }
-@media (max-width: 760px) { .logo { font-size: 20px; white-space: nowrap; } }
-@media (max-width: 400px) { .logo { font-size: 18px; } .nav .links { gap: 12px; } .nav .links a { letter-spacing: .06em; } }
+
+/* Úvodní fotka přes celou šířku, celá a neoříznutá (může být vyšší než obrazovka) */
+.hero-frame { display: block; width: 100%; }
+.hero-frame > img { width: 100%; height: auto; max-width: none; max-height: none; }
+
+/* Horní lišta odjíždí spolu se stránkou (nezůstává nad fotkami) */
+.nav, .nav.solid { position: absolute; }
