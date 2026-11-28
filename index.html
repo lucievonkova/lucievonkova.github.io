@@ -8,13 +8,13 @@ title: Úvod
 {% assign hero = site.photos | where_exp: "p", "p.uvodni == true" | first %}
 {% unless hero %}{% assign hero = photos | first %}{% endunless %}
 
-{% assign dip = false %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{% assign dip = true %}{% endif %}{% assign has2 = false %}{% if web.uvod_fotka2 and web.uvod_fotka2 != "" %}{% assign has2 = true %}{% endif %}
+{% assign has_poem = false %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{% assign has_poem = true %}{% endif %}{% assign has2 = false %}{% if web.uvod_fotka2 and web.uvod_fotka2 != "" %}{% assign has2 = true %}{% endif %}{% assign dip = false %}{% if has_poem or has2 %}{% assign dip = true %}{% endif %}
 {% capture hero_poem %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{%- assign _lines = web.uvod_basen_text | escape | newline_to_br | split: "<br />" -%}<p class="hero-poem">{% for _l in _lines %}{% assign _t = _l | strip %}{% if _t != "" %}<span class="l">{{ _t }}</span>{% else %}<span class="gap"></span>{% endif %}{% endfor %}</p>{% if web.uvod_basen_nazev and web.uvod_basen_nazev != "" %}<p class="label">— {{ web.uvod_basen_nazev }}</p>{% endif %}{% endif %}{% endcapture %}
 {% if dip %}
 <header class="hero hero-diptych">
-  <div class="dip{% unless has2 %} single{% endunless %}">
+  <div class="dip{% unless has2 %} single{% endunless %}{% if has2 %}{% unless has_poem %} pair{% endunless %}{% endif %}"{% if has2 and web.uvod_fotka2_pomer %}{% unless has_poem %} style="--r1: {{ hero.pomer }}; --r2: {{ web.uvod_fotka2_pomer }}"{% endunless %}{% endif %}>
     {% if hero %}<img class="dip-a" src="{{ hero.image | relative_url }}" alt="{{ hero.title | escape }}">{% endif %}
-    <div class="dip-poem">{{ hero_poem }}</div>
+    {% if has_poem %}<div class="dip-poem">{{ hero_poem }}</div>{% endif %}
     {% if has2 %}<img class="dip-b" src="{{ web.uvod_fotka2 | relative_url }}" alt="">{% endif %}
   </div>
 </header>

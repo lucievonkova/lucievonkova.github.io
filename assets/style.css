@@ -315,3 +315,21 @@ h1, h2, p { margin: 0; }
 .hero-diptych .dip.single { align-items: end; }
 .hero-diptych .dip.single .dip-poem { padding-bottom: 4px; }
 @media (max-width: 760px) { .hero-diptych .dip.single .dip-poem { padding: 28px 20px 36px; } }
+
+/* Úvod: dvě fotky vedle sebe bez textu */
+.hero-diptych .dip.pair { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: clamp(12px, 2vw, 28px); }
+.hero-diptych .dip.pair img { max-width: calc((100vw - 2 * var(--pad, 56px) - clamp(12px, 2vw, 28px)) / 2); }
+@media (max-width: 760px) {
+  .hero-diptych { padding-bottom: 20px; }
+  .hero-diptych .dip.pair { grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; }
+  .hero-diptych .dip.pair img { width: 100%; max-width: 100%; max-height: none; }
+}
+
+/* Dvojice fotek: obě stejně vysoké, celé, bez ořezu */
+.hero-diptych .dip.pair[style] { --g: clamp(12px, 2vw, 28px); display: flex; gap: var(--g); align-items: flex-start;
+  width: min(calc(100vw - 2 * var(--pad, 56px)), calc((100svh - 84px - clamp(28px, 6vh, 64px) - 24px) * (var(--r1) + var(--r2)) + var(--g)));
+  margin: 0 auto; }
+.hero-diptych .dip.pair[style] .dip-a { flex: var(--r1) 1 0; min-width: 0; }
+.hero-diptych .dip.pair[style] .dip-b { flex: var(--r2) 1 0; min-width: 0; }
+.hero-diptych .dip.pair[style] img { width: 100%; height: auto; max-width: none; max-height: none; }
+@media (max-width: 760px) { .hero-diptych .dip.pair[style] { width: auto; --g: 8px; padding: 0 12px; } }
