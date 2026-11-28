@@ -8,21 +8,27 @@ title: Úvod
 {% assign hero = site.photos | where_exp: "p", "p.uvodni == true" | first %}
 {% unless hero %}{% assign hero = photos | first %}{% endunless %}
 
+{% assign dip = false %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{% assign dip = true %}{% endif %}{% assign has2 = false %}{% if web.uvod_fotka2 and web.uvod_fotka2 != "" %}{% assign has2 = true %}{% endif %}
+{% capture hero_poem %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{%- assign _lines = web.uvod_basen_text | escape | newline_to_br | split: "<br />" -%}<p class="hero-poem">{% for _l in _lines %}{% assign _t = _l | strip %}{% if _t != "" %}<span class="l">{{ _t }}</span>{% else %}<span class="gap"></span>{% endif %}{% endfor %}</p>{% if web.uvod_basen_nazev and web.uvod_basen_nazev != "" %}<p class="label">— {{ web.uvod_basen_nazev }}</p>{% endif %}{% endif %}{% endcapture %}
+{% if dip %}
+<header class="hero hero-diptych">
+  <div class="dip{% unless has2 %} single{% endunless %}">
+    {% if hero %}<img class="dip-a" src="{{ hero.image | relative_url }}" alt="{{ hero.title | escape }}">{% endif %}
+    <div class="dip-poem">{{ hero_poem }}</div>
+    {% if has2 %}<img class="dip-b" src="{{ web.uvod_fotka2 | relative_url }}" alt="">{% endif %}
+  </div>
+</header>
+{% else %}
 <header class="hero">
   <div class="hero-frame">
   {% if hero %}<img src="{{ hero.image | relative_url }}" alt="{{ hero.title | escape }}">{% endif %}
   <div class="hero-txt">
     <h1 class="hero-name">{{ site.author | split: " " | first }}<br><em>{{ site.author | split: " " | last }}</em></h1>
-    <div class="hero-side">
-      {% if web.uvod_basen_text and web.uvod_basen_text != "" %}
-        {%- assign _lines = web.uvod_basen_text | strip | escape | newline_to_br | split: "<br />" -%}
-        <p class="hero-poem">{% for _l in _lines %}{% assign _t = _l | strip %}{% if _t != "" %}<span class="l">{{ _t }}</span>{% endif %}{% endfor %}</p>
-        {% if web.uvod_basen_nazev and web.uvod_basen_nazev != "" %}<p class="label">— {{ web.uvod_basen_nazev }}</p>{% endif %}
-      {% endif %}
-    </div>
+    <div class="hero-side">{{ hero_poem }}</div>
   </div>
   </div>
 </header>
+{% endif %}
 
 <section class="section" id="fotografie">
   <div class="sec-head">
@@ -104,3 +110,6 @@ title: Úvod
   <button type="button" class="lb-btn lb-next" aria-label="Další fotografie">→</button>
   <p class="lb-cap"></p>
 </dialog>
+
+<!-- Počítadlo návštěv (GoatCounter) – statistiky vidí jen majitelka účtu -->
+<script data-goatcounter="https://lucievonkova.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

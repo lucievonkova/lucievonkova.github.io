@@ -1,10 +1,11 @@
 ---
+published: false
 image: /media/foto-28.jpg
-title: "42"
+title: "43"
 rok: ""
 misto: ""
 serie: ""
-poradi: 42
+poradi: 43
 pomer: 1.0919
 uvodni: false
 ---

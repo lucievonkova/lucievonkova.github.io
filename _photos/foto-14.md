@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-14.jpg
 title: "15"
 rok: ""

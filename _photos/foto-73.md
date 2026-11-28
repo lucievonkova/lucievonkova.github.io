@@ -1,10 +1,10 @@
 ---
 image: /media/foto-73.jpg
-title: "02"
+title: "10"
 rok: ""
 misto: ""
 serie: ""
-poradi: 2
+poradi: 10
 pomer: 1.2872
-uvodni: true
+uvodni: false
 ---

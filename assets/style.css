@@ -264,9 +264,54 @@ h1, h2, p { margin: 0; }
 @media (max-width: 760px) { .hero { padding-top: 64px; } }
 
 
-/* Úvodní fotka přes celou šířku, celá a neoříznutá (může být vyšší než obrazovka) */
-.hero-frame { display: block; width: 100%; }
-.hero-frame > img { width: 100%; height: auto; max-width: none; max-height: none; }
+/* Úvodní fotka uprostřed, celá, menší než obrazovka (jako obraz na zdi) */
+.hero { justify-content: center; padding-bottom: clamp(28px, 6vh, 64px); }
+.hero-frame { display: inline-block; width: auto; }
+.hero-frame > img { width: auto; height: auto; max-width: min(88vw, 1100px); max-height: calc(100svh - 84px - clamp(28px, 6vh, 64px) - 24px); }
+@media (max-width: 760px) { .hero { padding-bottom: 0; } .hero-frame > img { max-width: 100%; max-height: none; width: 100%; } }
 
 /* Horní lišta odjíždí spolu se stránkou (nezůstává nad fotkami) */
 .nav, .nav.solid { position: absolute; }
+
+
+/* Úvodní dvojice fotek s básní uprostřed */
+.hero-diptych .dip { display: grid; grid-template-columns: auto minmax(220px, 320px) auto; align-items: center; gap: clamp(20px, 3vw, 48px); }
+.hero-diptych .dip img { display: block; width: auto; height: auto;
+  max-height: calc(100svh - 84px - clamp(28px, 6vh, 64px) - 24px);
+  max-width: calc((100vw - 2 * var(--pad, 56px) - 320px - 2 * clamp(20px, 3vw, 48px)) / 2); }
+.dip-poem { color: #2b2620; }
+.dip-poem .hero-poem { color: #2b2620; font-family: var(--serif); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; max-width: none; margin: 0; text-shadow: none; }
+.dip-poem .hero-poem .l { display: block; }
+.dip-poem .hero-poem .gap { display: block; height: .9em; }
+.dip-poem .label { margin-top: 18px; color: #2b2620; opacity: .75; }
+@media (max-width: 760px) {
+  .hero-diptych { padding-bottom: 0; }
+  .hero-diptych .dip { grid-template-columns: 1fr; gap: 0; width: 100%; }
+  .hero-diptych .dip img { max-width: 100%; max-height: none; width: 100%; }
+  .dip-poem { padding: 32px 20px 36px; }
+}
+.hero-diptych .dip.single { grid-template-columns: auto minmax(260px, 440px); gap: clamp(32px, 5vw, 80px); }
+.hero-diptych .dip.single img { max-width: calc(100vw - 2 * var(--pad, 56px) - 440px - clamp(32px, 5vw, 80px)); }
+@media (max-width: 760px) { .hero-diptych .dip.single { grid-template-columns: 1fr; gap: 0; } .hero-diptych .dip.single img { max-width: 100%; } }
+
+/* Čitelnější báseň na úvodní stránce: rovné písmo, větší, tmavší */
+.dip-poem .hero-poem { font-style: normal; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; color: #1d1915; font-weight: 400; letter-spacing: 0; }
+.dip-poem .hero-poem .l { padding-left: 0; text-indent: 0; }
+.dip-poem .label { color: #1d1915; opacity: .85; font-size: 12px; }
+@media (max-width: 760px) { .dip-poem .hero-poem { font-size: 18px; } }
+
+/* Báseň zarovnaná k dolnímu okraji fotky, blíž k ní */
+.hero-diptych .dip.single { grid-template-columns: auto minmax(260px, 400px); gap: clamp(28px, 3.5vw, 56px); align-items: end; }
+.hero-diptych .dip.single .dip-poem { padding-bottom: 4px; }
+.hero-diptych .dip.single .dip-poem .hero-poem { font-size: clamp(19px, 1.55vw, 23px); }
+@media (max-width: 760px) { .hero-diptych .dip.single .dip-poem { padding: 28px 20px 36px; } }
+.hero-diptych .dip.single { grid-template-columns: auto auto; justify-content: center; }
+@media (min-width: 761px) { .hero-diptych .dip.single .dip-poem .hero-poem .l { white-space: nowrap; } }
+.hero-diptych .dip.single { align-items: center; }
+.hero-diptych .dip.single .dip-poem { padding-bottom: 0; }
+.hero-diptych .dip.single { align-items: start; }
+.hero-diptych .dip.single .dip-poem { padding-top: 0; }
+@media (max-width: 760px) { .hero-diptych .dip.single .dip-poem { padding: 28px 20px 36px; } }
+.hero-diptych .dip.single { align-items: end; }
+.hero-diptych .dip.single .dip-poem { padding-bottom: 4px; }
+@media (max-width: 760px) { .hero-diptych .dip.single .dip-poem { padding: 28px 20px 36px; } }
