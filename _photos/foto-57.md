@@ -6,5 +6,5 @@ misto: ""
 serie: ""
 poradi: 25
 pomer: 1.3333
-uvodni: false
+uvodni: true
 ---
