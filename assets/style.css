@@ -333,3 +333,19 @@ h1, h2, p { margin: 0; }
 .hero-diptych .dip.pair[style] .dip-b { flex: var(--r2) 1 0; min-width: 0; }
 .hero-diptych .dip.pair[style] img { width: 100%; height: auto; max-width: none; max-height: none; }
 @media (max-width: 760px) { .hero-diptych .dip.pair[style] { width: auto; --g: 8px; padding: 0 12px; } }
+
+/* Mobil: úvodní fotka přes celou šířku, báseň pod ní */
+@media (max-width: 760px) {
+  .hero-diptych { padding-bottom: 0; }
+  .hero-diptych .dip.single { display: block; width: 100%; }
+  .hero-diptych .dip.single img { width: 100%; max-width: 100%; max-height: none; height: auto; }
+  .hero-diptych .dip.single .dip-poem { padding: 28px 20px 40px; }
+  .hero-diptych .dip.single .dip-poem .hero-poem { font-size: 18px; }
+}
+
+/* Úvodní fotka zarovnaná doleva se jménem v liště */
+@media (min-width: 761px) {
+  .hero.hero-diptych { justify-content: flex-start; padding-left: var(--pad, 56px); padding-right: var(--pad, 56px); }
+  .hero-diptych .dip.single { justify-content: start; margin: 0; }
+}
+.dip-poem .hero-poem { font-style: italic; }
