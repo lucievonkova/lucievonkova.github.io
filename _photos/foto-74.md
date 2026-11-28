@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-74.jpg
 title: "02"
 rok: ""

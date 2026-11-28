@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-64.jpg
 title: "08"
 rok: ""

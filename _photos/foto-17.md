@@ -1,10 +1,11 @@
 ---
+published: false
 image: /media/foto-17.jpg
-title: "32"
+title: "23"
 rok: ""
 misto: ""
 serie: ""
-poradi: 32
+poradi: 23
 pomer: 0.7500
 uvodni: false
 ---

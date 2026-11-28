@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-24.jpg
 title: "46"
 rok: ""

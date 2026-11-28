@@ -1,10 +1,10 @@
 ---
 image: /media/foto-38.jpg
-title: "47"
+title: "32"
 rok: ""
 misto: ""
 serie: ""
-poradi: 47
+poradi: 32
 velka: true
 pomer: 0.7500
 uvodni: false

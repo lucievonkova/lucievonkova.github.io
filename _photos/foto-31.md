@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-31.jpg
 title: "38"
 rok: ""

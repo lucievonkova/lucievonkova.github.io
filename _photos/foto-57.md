@@ -1,10 +1,11 @@
 ---
+published: false
 image: /media/foto-57.jpg
-title: "25"
+title: "20"
 rok: ""
 misto: ""
 serie: ""
-poradi: 25
+poradi: 20
 pomer: 1.3333
-uvodni: true
+uvodni: false
 ---

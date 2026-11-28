@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-70.jpg
 title: "06"
 rok: ""

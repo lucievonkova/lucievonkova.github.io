@@ -1,4 +1,5 @@
 ---
+published: false
 image: /media/foto-09.jpg
 title: "40"
 rok: ""
