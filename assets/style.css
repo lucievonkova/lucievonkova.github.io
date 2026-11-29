@@ -349,3 +349,6 @@ h1, h2, p { margin: 0; }
   .hero-diptych .dip.single { justify-content: start; margin: 0; }
 }
 .dip-poem .hero-poem { font-style: italic; }
+
+/* báseň psaná jako souvislý text (jeden odstavec) – bez předsazení zalomených řádků */
+.verse .l:only-child { padding-left: 0; text-indent: 0; }
