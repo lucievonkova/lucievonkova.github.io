@@ -1,6 +1,6 @@
 ---
 title: "Ichtyol"
-poradi: -3
+poradi: 4.3
 datum: "2023"
 verse: |
   Vlasy mi
