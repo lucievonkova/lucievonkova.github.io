@@ -352,3 +352,6 @@ h1, h2, p { margin: 0; }
 
 /* báseň psaná jako souvislý text (jeden odstavec) – bez předsazení zalomených řádků */
 .verse .l:only-child { padding-left: 0; text-indent: 0; }
+
+/* zalomené řádky básní bez předsazení (kvůli textům psaným v celku) */
+.verse .l { padding-left: 0; text-indent: 0; }
