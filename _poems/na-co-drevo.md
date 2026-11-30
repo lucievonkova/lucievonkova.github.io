@@ -1,7 +1,7 @@
 ---
 title: "Na co dřevo?"
 poradi: -1
-datum: "2026 (Koláž z Dobšinského Slovenských obyčajů, pover a čár)"
+datum: "2026 (Koláž z Dobšinského Slovenských obyčajů, pover a čar)"
 verse: |
   Já stará liška
   už nic nezmohu
