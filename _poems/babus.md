@@ -14,7 +14,7 @@ verse: |
   H: V doubravě, při potůčku.
   P: Co tam dělá?
   H: Umývá se.
-  P: Husy moje, létejte, létejte na křídlech!
+  P: Húsky moje, létejte, létejte na křídlech!
   S: Babúš, babúš, babúš!
   A takto hrají si. Než se začne smrákat.
 ---
