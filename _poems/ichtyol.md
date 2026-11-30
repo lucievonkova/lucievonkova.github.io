@@ -1,6 +1,7 @@
 ---
 title: "Ichtyol"
 poradi: 4.3
+published: false
 datum: "2023"
 verse: |
   Vlasy mi
