@@ -14,6 +14,6 @@ verse: |
   Jdeme cestou fialek a nedopalků.
 
   Prázdná ohrada a už budeme tam.
-  Kde jsou ty koně, mami a kam chodí spát?
-  Branka zaskřípe a mizíme v houštině bříz a magnólií.
+  Kde jsou ty koně, mami, a kam chodí spát?
+  Branka zaskřípe a mizíme v houštině bříz a magnolií.
 ---

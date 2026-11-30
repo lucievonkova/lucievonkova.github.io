@@ -6,7 +6,7 @@ verse: |
   Protože nebe je dnes mechové
   a čekání má drápky dikobrazů.
   Drť úzkost hmoždířem,
-  až zbyde jen
+  až zbude jen
   pár rozdrcených bobulí
   ptačího zobu
   a ticho bude fialové.

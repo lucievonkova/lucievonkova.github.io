@@ -9,7 +9,7 @@ verse: |
 
   Požehnaný jsi mezi stromy
   a kukačka na šňůře točí se kolem proutku
-  zapíchnutém ve středu lesa.
+  zapíchnutého ve středu lesa.
 
   Šachovnice kořeny prorostla,
   brouci pláčí na bodláčí a

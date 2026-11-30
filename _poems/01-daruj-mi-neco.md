@@ -6,7 +6,7 @@ verse: |
   Daruj mi něco
   tichého,
   co voní teplem
-  a jehličím
+  a jehličím.
   Daruj mi něco
   hladkého.
   Včerejší den.

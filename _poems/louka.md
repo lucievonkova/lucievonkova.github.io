@@ -10,5 +10,5 @@ verse: |
   brečet – jak?
   Zůstal – motýl,
   lípy – voní.
-  Slyšíš, kde ji?
+  Slyšíš, kde jsi?
 ---
