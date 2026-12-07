@@ -6,5 +6,6 @@ misto: ""
 serie: ""
 poradi: 3
 pomer: 0.9945
+published: false
 uvodni: false
 ---

@@ -1,10 +1,10 @@
 ---
 image: /media/foto-68.jpg
-title: "08"
+title: "10"
 rok: ""
 misto: ""
 serie: ""
-poradi: 8
+poradi: 10
 pomer: 0.7806
 uvodni: false
 ---
