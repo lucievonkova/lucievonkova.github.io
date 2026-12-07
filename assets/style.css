@@ -355,3 +355,8 @@ h1, h2, p { margin: 0; }
 
 /* zalomené řádky básní bez předsazení (kvůli textům psaným v celku) */
 .verse .l { padding-left: 0; text-indent: 0; }
+
+/* úvodní fotka větší – na výšku přesahuje obrazovku, ale bez ořezu a deformace */
+.hero { height: auto; min-height: 0; overflow: visible; }
+.hero-frame > img { max-width: min(92vw, 1200px); max-height: calc(135svh); width: auto; height: auto; object-fit: contain; }
+@media (max-width: 760px) { .hero-frame > img { max-width: 100%; max-height: none; width: 100%; } }
