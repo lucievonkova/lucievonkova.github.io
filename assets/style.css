@@ -385,3 +385,18 @@ h1, h2, p { margin: 0; }
   .hero-diptych .dip.single img { width: auto; height: auto; max-width: 62vw; max-height: calc(100svh - 84px - 36px); }
   .hero-diptych .dip.single .dip-poem { flex: 0 0 auto; padding-bottom: 8px; }
 }
+
+/* úvod: dvě fotky vedle sebe a pod nimi báseň */
+.hero-diptych .dip-stack { --g: clamp(12px, 1.6vw, 24px); width: 100%; max-width: min(100%, calc((100svh - 84px - 40px) * (var(--r1) + var(--r2)) + var(--g))); margin: 0 auto; }
+.hero-diptych .dip-stack .dip.pair { display: flex; gap: var(--g); align-items: flex-start; width: 100%; padding: 0; }
+.hero-diptych .dip-stack .dip-a { flex: var(--r1) 1 0; min-width: 0; width: 100%; height: auto; max-width: none; max-height: none; }
+.hero-diptych .dip-stack .dip-b { flex: var(--r2) 1 0; min-width: 0; width: 100%; height: auto; max-width: none; max-height: none; }
+.hero-diptych .dip-stack .dip-poem.under { padding: clamp(24px, 4vh, 44px) 0 clamp(36px, 6vh, 64px); }
+.hero-diptych .dip-stack .dip-poem.under .hero-poem { font-size: clamp(18px, 1.5vw, 22px); }
+@media (max-width: 760px) { .hero-diptych .dip-stack { padding: 0 12px; --g: 8px; } .hero-diptych .dip-stack .dip-poem.under { padding: 22px 8px 32px; } .hero-diptych .dip-stack .dip-poem.under .hero-poem { font-size: 16px; } }
+.hero-diptych .dip-stack .dip.pair[style] img.dip-a, .hero-diptych .dip-stack .dip.pair[style] img.dip-b { max-width: none; max-height: none; width: 100%; height: auto; }
+.hero-diptych .dip-stack { --h: min(calc(100svh - 124px), calc((100vw - 2 * var(--pad, 56px) - var(--g)) / (var(--r1) + var(--r2)))); max-width: none; width: max-content; }
+.hero-diptych .dip-stack .dip.pair[style] { width: auto; }
+.hero-diptych .dip-stack .dip.pair[style] img.dip-a, .hero-diptych .dip-stack .dip.pair[style] img.dip-b { flex: 0 0 auto; height: var(--h); width: auto; }
+.hero-diptych .dip-stack .dip-poem.under { width: 0; min-width: 100%; }
+@media (max-width: 760px) { .hero-diptych .dip-stack { --h: calc((100vw - 24px - var(--g)) / (var(--r1) + var(--r2))); } }
