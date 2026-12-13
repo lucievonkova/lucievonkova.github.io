@@ -377,3 +377,11 @@ h1, h2, p { margin: 0; }
 @media (min-width: 761px) { .hero-frame.on-photo .hero-txt { top: 52%; right: 4.5%; } .hero-frame.on-photo .hero-poem { font-size: clamp(17px, 1.4vw, 21px); } }
 @media (max-width: 760px) { .hero-diptych .dip.single .dip-poem .hero-poem { font-size: 16px; } }
 .hero-diptych .dip-poem .label { text-transform: none; letter-spacing: 0; font-size: 13px; color: #4a4339; opacity: .8; margin-top: 18px; }
+
+/* úvod: fotka a báseň jako vyvážená dvojice uprostřed */
+@media (min-width: 761px) {
+  .hero.hero-diptych { justify-content: center; padding-left: var(--pad, 56px); padding-right: var(--pad, 56px); }
+  .hero-diptych .dip.single { display: flex; justify-content: center; align-items: flex-end; gap: clamp(40px, 5vw, 96px); margin: 0 auto; width: 100%; }
+  .hero-diptych .dip.single img { width: auto; height: auto; max-width: 62vw; max-height: calc(100svh - 84px - 36px); }
+  .hero-diptych .dip.single .dip-poem { flex: 0 0 auto; padding-bottom: 8px; }
+}
