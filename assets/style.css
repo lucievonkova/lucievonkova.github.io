@@ -400,3 +400,16 @@ h1, h2, p { margin: 0; }
 .hero-diptych .dip-stack .dip.pair[style] img.dip-a, .hero-diptych .dip-stack .dip.pair[style] img.dip-b { flex: 0 0 auto; height: var(--h); width: auto; }
 .hero-diptych .dip-stack .dip-poem.under { width: 0; min-width: 100%; }
 @media (max-width: 760px) { .hero-diptych .dip-stack { --h: calc((100vw - 24px - var(--g)) / (var(--r1) + var(--r2))); } }
+
+/* úvod: dvě fotky vedle sebe a báseň jako třetí sloupec vpravo (počítač) */
+@media (min-width: 761px) {
+  .hero-diptych .dip-stack { --pw: clamp(220px, 21vw, 330px); display: flex; align-items: flex-end; gap: clamp(28px, 3vw, 56px); width: max-content; max-width: 100%;
+    --h: min(calc(100svh - 124px), calc((100vw - 2 * var(--pad, 56px) - var(--g) - var(--pw) - clamp(28px, 3vw, 56px)) / (var(--r1) + var(--r2)))); }
+  .hero-diptych .dip-stack .dip-poem.under { width: var(--pw); min-width: 0; flex: 0 0 var(--pw); padding: 0 0 6px; }
+  .hero-diptych .dip-stack .dip-poem.under .hero-poem { font-size: clamp(16px, 1.3vw, 20px); }
+}
+@media (min-width: 761px) {
+  .hero-diptych .dip-stack { --pw: clamp(300px, 26vw, 400px); }
+  .hero-diptych .dip-stack .dip-poem.under .hero-poem { font-size: clamp(15px, 1.15vw, 19px); }
+  .hero-diptych .dip-stack .dip-poem.under .hero-poem .l { white-space: nowrap; }
+}
