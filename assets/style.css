@@ -360,3 +360,20 @@ h1, h2, p { margin: 0; }
 .hero { height: auto; min-height: 0; overflow: visible; }
 .hero-frame > img { max-width: min(92vw, 1200px); max-height: calc(135svh); width: auto; height: auto; object-fit: contain; }
 @media (max-width: 760px) { .hero-frame > img { max-width: 100%; max-height: none; width: 100%; } }
+
+/* báseň přímo na úvodní fotce */
+.hero-frame.on-photo .hero-txt { display: block; position: absolute; left: auto; right: clamp(20px, 6%, 80px); bottom: clamp(24px, 9%, 110px); max-width: 52%; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.hero-frame.on-photo .hero-name { display: none; }
+.hero-frame.on-photo .hero-side { max-width: none; gap: 0; }
+.hero-frame.on-photo .hero-poem { font-family: var(--serif); font-style: italic; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.55; color: #f3eee6; margin: 0; }
+.hero-frame.on-photo .hero-poem .l { display: block; padding-left: 0; text-indent: 0; }
+@media (max-width: 760px) {
+  .hero-frame.on-photo .hero-txt { position: absolute; padding: 0; right: 16px; bottom: 18px; max-width: 80%; }
+  .hero-frame.on-photo .hero-poem { font-size: 17px; }
+}
+.hero-frame.on-photo .hero-txt { top: 44%; bottom: auto; }
+@media (min-width: 761px) { .hero-frame.on-photo .hero-poem .l { white-space: nowrap; } .hero-frame.on-photo .hero-txt { max-width: none; } }
+@media (max-width: 760px) { .hero-frame.on-photo .hero-txt { top: auto; bottom: 18px; left: 16px; right: 16px; max-width: none; } .hero-frame.on-photo .hero-poem { font-size: 16px; } }
+@media (min-width: 761px) { .hero-frame.on-photo .hero-txt { top: 52%; right: 4.5%; } .hero-frame.on-photo .hero-poem { font-size: clamp(17px, 1.4vw, 21px); } }
+@media (max-width: 760px) { .hero-diptych .dip.single .dip-poem .hero-poem { font-size: 16px; } }
+.hero-diptych .dip-poem .label { text-transform: none; letter-spacing: 0; font-size: 13px; color: #4a4339; opacity: .8; margin-top: 18px; }
