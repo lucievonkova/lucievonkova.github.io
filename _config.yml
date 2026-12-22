@@ -24,3 +24,5 @@ defaults:
 exclude:
   - README.md
   - pages.yml.txt
+  - CLAUDE.md
+  - nove-fotky

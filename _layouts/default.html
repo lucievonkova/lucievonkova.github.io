@@ -12,7 +12,7 @@
 </head>
 <body>
   {% assign home = '/' | relative_url %}
-  <nav class="nav{% if page.collection == 'poems' %} solid{% endif %}" aria-label="Hlavní navigace">
+  <nav class="nav{% if page.collection == 'poems' %} solid{% elsif site.data.web.uvod_skupina and site.data.web.uvod_skupina != '' %} tmava{% endif %}" aria-label="Hlavní navigace">
     <a class="logo" href="{{ home }}#top">{{ site.title }}</a>
     <div class="links">
       <a href="{{ home }}#fotografie">Fotografie</a>

@@ -38,17 +38,55 @@
   function justify() {
     if (!grid) return;
     var vis = tiles.filter(function (t) { return !t.hidden && grid.contains(t); });
+    vis.forEach(function (t) { t.style.marginLeft = ''; t.style.marginRight = ''; t.style.order = ''; });
     var W = grid.clientWidth - 1;
-    if (window.innerWidth < 700) { vis.forEach(function (t) { t.style.width = ''; t.style.height = ''; }); return; }
     var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
-    var target = Math.max(240, Math.min(400, W * 0.3));
-    var row = [], sum = 0;
-    function place(h) { row.forEach(function (t) { t.style.height = h + 'px'; t.style.width = (ratio(t) * h) + 'px'; }); row = []; sum = 0; }
+    // Série (stejná "skupina") drží pohromadě v jedné řadě
+    var units = [];
     vis.forEach(function (t) {
+      var g = t.getAttribute('data-skup') || '';
+      var last = units[units.length - 1];
+      if (g && last && last.g === g) last.t.push(t); else units.push({ g: g, t: [t] });
+    });
+    var ord = 0;
+    function groupRow(u, maxH, g2) {
+      var s = 0; u.t.forEach(function (t) { s += ratio(t); });
+      var ig = (g2 === undefined) ? gap : g2;
+      var free = W - ig * (u.t.length - 1);
+      var h = Math.min(free / s, maxH);
+      var m = (free - s * h) / 2;
+      u.t.forEach(function (t, i) {
+        t.style.order = ord++;
+        t.style.setProperty('height', h + 'px', 'important'); t.style.setProperty('width', (ratio(t) * h) + 'px', 'important');
+        if (i === 0) t.style.marginLeft = m + 'px'; else if (ig !== gap) t.style.marginLeft = (ig - gap) + 'px';
+        if (i === u.t.length - 1) t.style.marginRight = m + 'px';
+      });
+    }
+    if (window.innerWidth < 700) {
+      units.forEach(function (u) {
+        if (u.g && u.t.length > 1) { groupRow(u, 9999, 6); u.t.forEach(function (t) { t.classList.add('skup'); }); }
+        else u.t.forEach(function (t) { t.style.order = ord++; t.style.width = ''; t.style.height = ''; t.classList.remove('skup'); });
+      });
+      return;
+    }
+    vis.forEach(function (t) { t.classList.remove('skup'); });
+    var target = Math.max(240, Math.min(400, W * 0.3));
+    var row = [], sum = 0, waiting = [];
+    function place(h) {
+      row.forEach(function (t) { t.style.order = ord++; t.style.height = h + 'px'; t.style.width = (ratio(t) * h) + 'px'; });
+      row = []; sum = 0;
+      waiting.forEach(function (u) { groupRow(u, target * 1.3); }); waiting = [];
+    }
+    units.forEach(function (u) {
+      if (u.g && u.t.length > 1) {
+        if (row.length) waiting.push(u); else groupRow(u, target * 1.3);
+        return;
+      }
+      var t = u.t[0];
       row.push(t); sum += ratio(t);
       if (sum * target + gap * (row.length - 1) >= W) place((W - gap * (row.length - 1)) / sum);
     });
-    if (row.length) place(target);
+    if (row.length || waiting.length) place(target);
   }
   justify();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(justify, 120); });

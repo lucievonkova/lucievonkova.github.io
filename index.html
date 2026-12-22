@@ -10,7 +10,16 @@ title: Úvod
 
 {% assign has_poem = false %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{% assign has_poem = true %}{% endif %}{% assign has2 = false %}{% if web.uvod_fotka2 and web.uvod_fotka2 != "" %}{% assign has2 = true %}{% endif %}{% assign dip = false %}{% if has2 %}{% assign dip = true %}{% endif %}{% if has_poem and web.uvod_basen_na_fotce != true %}{% assign dip = true %}{% endif %}
 {% capture hero_poem %}{% if web.uvod_basen_text and web.uvod_basen_text != "" %}{%- assign _lines = web.uvod_basen_text | escape | newline_to_br | split: "<br />" -%}<p class="hero-poem">{% for _l in _lines %}{% assign _t = _l | strip %}{% if _t != "" %}<span class="l">{{ _t }}</span>{% else %}<span class="gap"></span>{% endif %}{% endfor %}</p>{% if web.uvod_basen_nazev and web.uvod_basen_nazev != "" %}<p class="label">— {{ web.uvod_basen_nazev }}</p>{% endif %}{% endif %}{% endcapture %}
-{% if dip %}
+{% assign uvod_fotky = "" | split: "" %}{% if web.uvod_skupina and web.uvod_skupina != "" %}{% assign uvod_fotky = photos | where: "skupina", web.uvod_skupina %}{% endif %}
+{% if uvod_fotky.size > 0 %}
+{% assign rs = 0 %}{% for p in uvod_fotky %}{% assign rs = rs | plus: p.pomer %}{% endfor %}
+<header class="hero hero-serie">
+  <div class="serie-fotky" style="--rs: {{ rs }}; --n: {{ uvod_fotky.size }}">
+    {% for p in uvod_fotky %}<img src="{{ p.image | relative_url }}" alt="{{ p.skupina | capitalize | escape }} {{ forloop.index }}" style="flex: {{ p.pomer }} 1 0; aspect-ratio: {{ p.pomer }}">{% endfor %}
+  </div>
+  {% if has_poem %}<div class="serie-basen">{{ hero_poem }}</div>{% endif %}
+</header>
+{% elsif dip %}
 <header class="hero hero-diptych">
 {% if has2 and has_poem %}
   <div class="dip-stack" style="--r1: {{ hero.pomer }}; --r2: {{ web.uvod_fotka2_pomer }}">
@@ -61,7 +70,7 @@ title: Úvod
     {% for p in singles %}
     {% if p.velka %}{% assign pc = "big" %}{% assign pos = 0 %}{% else %}{% assign m = pos | modulo: 4 %}{% assign pc = "pos" | append: m %}{% assign pos = pos | plus: 1 %}{% endif %}
     {% capture cap %}{{ p.title }}{% if p.misto and p.misto != "" %}, {{ p.misto }}{% endif %}{% if p.rok and p.rok != "" %}, {{ p.rok }}{% endif %}{% endcapture %}
-    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
+    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-skup="{{ p.skupina | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
       <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
       <span class="no">{{ cap | strip }}</span>
     </button>
