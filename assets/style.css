@@ -422,7 +422,7 @@ h1, h2, p { margin: 0; }
   width: calc((100svh - 92px - clamp(28px, 5vh, 56px)) * var(--rs) + (var(--n) - 1) * var(--mezera)); }
 .serie-fotky img { min-width: 0; width: 100%; height: auto; }
 .serie-basen { flex: 0 0 auto; }
-.serie-basen .hero-poem { font-style: normal; font-size: clamp(16px, 1.5vw, 23px); line-height: 1.6; color: var(--fg); }
+.serie-basen .hero-poem { font-style: italic; font-size: clamp(16px, 1.5vw, 23px); line-height: 1.6; color: var(--fg); }
 .serie-basen .hero-poem .l { padding-left: 0; text-indent: 0; white-space: nowrap; }
 .serie-basen .hero-poem .gap { display: block; height: 1.1em; }
 .serie-basen .label { margin-top: 18px; text-transform: none; letter-spacing: 0; font-size: 13px; }
