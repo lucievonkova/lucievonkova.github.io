@@ -1,10 +1,11 @@
 ---
 image: /media/foto-89.jpg
-title: "03"
+title: "04"
 rok: ""
 misto: ""
 serie: ""
-poradi: 3
+published: false
+poradi: 4
 pomer: 1.3333
 uvodni: false
 ---

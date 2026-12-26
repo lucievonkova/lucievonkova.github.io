@@ -1,10 +1,11 @@
 ---
 image: /media/foto-88.jpg
-title: "23"
+title: "26"
 rok: ""
 misto: ""
 serie: ""
-poradi: 23
+published: false
+poradi: 26
 pomer: 0.75
 uvodni: false
 ---
