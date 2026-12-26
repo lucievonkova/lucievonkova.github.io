@@ -1,11 +1,11 @@
 ---
 image: /media/foto-92.jpg
-title: "08"
+title: "07"
 rok: ""
 misto: ""
 serie: ""
 skupina: "odrazy"
-poradi: 8
+poradi: 7
 pomer: 1.1019
 uvodni: false
 ---

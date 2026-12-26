@@ -432,3 +432,6 @@ h1, h2, p { margin: 0; }
   .serie-basen { padding: 28px 8px 0; }
   .serie-basen .hero-poem { font-size: 18px; }
 }
+
+/* galerie na počítači: vzdušnější mezery mezi fotkami (dvojice a série zůstávají u sebe) */
+@media (min-width: 700px) { .grid { gap: clamp(24px, 3.4vw, 60px); } }

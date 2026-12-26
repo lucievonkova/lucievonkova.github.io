@@ -72,21 +72,25 @@
     vis.forEach(function (t) { t.classList.remove('skup'); });
     var target = Math.max(240, Math.min(400, W * 0.3));
     var row = [], sum = 0, waiting = [];
-    function place(h) {
+    // Nejvýš tři fotky v řadě; řada, která nevyplní celou šířku, je uprostřed
+    function place() {
+      var free = W - gap * (row.length - 1), h = Math.min(free / sum, target * 1.3), m = (free - sum * h) / 2;
+      if (row.length && m > 1) row[0].style.marginLeft = m + 'px';
+      if (row.length && m > 1) row[row.length - 1].style.marginRight = m + 'px';
       row.forEach(function (t) { t.style.order = ord++; t.style.height = h + 'px'; t.style.width = (ratio(t) * h) + 'px'; });
       row = []; sum = 0;
-      waiting.forEach(function (u) { groupRow(u, target * 1.3); }); waiting = [];
+      waiting.forEach(function (u) { groupRow(u, target * 1.3, 14); }); waiting = [];
     }
     units.forEach(function (u) {
       if (u.g && u.t.length > 1) {
-        if (row.length) waiting.push(u); else groupRow(u, target * 1.3);
+        if (row.length) waiting.push(u); else groupRow(u, target * 1.3, 14);
         return;
       }
       var t = u.t[0];
       row.push(t); sum += ratio(t);
-      if (sum * target + gap * (row.length - 1) >= W) place((W - gap * (row.length - 1)) / sum);
+      if (row.length === 3 || sum * target + gap * (row.length - 1) >= W) place();
     });
-    if (row.length || waiting.length) place(target);
+    if (row.length || waiting.length) place();
   }
   justify();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(justify, 120); });
