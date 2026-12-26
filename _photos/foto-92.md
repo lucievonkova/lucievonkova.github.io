@@ -1,10 +1,11 @@
 ---
 image: /media/foto-92.jpg
-title: "13"
+title: "02"
 rok: ""
 misto: ""
 serie: ""
-poradi: 13
+skupina: "odrazy"
+poradi: 2
 pomer: 1.1019
 uvodni: false
 ---

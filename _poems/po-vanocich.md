@@ -1,5 +1,5 @@
 ---
-title: "P/o Vánocích"
+title: "Vánoční"
 poradi: -13
 datum: "prosinec 2026"
 verse: |
