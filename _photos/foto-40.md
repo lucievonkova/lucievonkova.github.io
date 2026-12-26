@@ -1,10 +1,11 @@
 ---
 image: /media/foto-40.jpg
-title: "10"
+title: "09"
 rok: ""
 misto: ""
 serie: ""
-poradi: 10
+skupina: "serie-73"
+poradi: 9
 pomer: 1.3333
 uvodni: false
 ---

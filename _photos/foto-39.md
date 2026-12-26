@@ -1,10 +1,12 @@
 ---
 image: /media/foto-39.jpg
-title: "30"
+title: "29"
 rok: ""
 misto: ""
 serie: ""
-poradi: 30
+skupina: "serie-39"
+umisteni: ".40 .58"
+poradi: 29
 pomer: 0.7500
 uvodni: false
 ---

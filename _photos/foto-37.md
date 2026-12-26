@@ -1,10 +1,12 @@
 ---
 image: /media/foto-37.jpg
-title: "19"
+title: "33"
 rok: ""
 misto: ""
 serie: ""
-poradi: 19
+skupina: "sam-37"
+umisteni: ".68 .25"
+poradi: 33
 pomer: 0.7500
 uvodni: false
 ---

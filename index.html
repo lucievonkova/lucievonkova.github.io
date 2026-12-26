@@ -70,7 +70,7 @@ title: Úvod
     {% for p in singles %}
     {% if p.velka %}{% assign pc = "big" %}{% assign pos = 0 %}{% else %}{% assign m = pos | modulo: 4 %}{% assign pc = "pos" | append: m %}{% assign pos = pos | plus: 1 %}{% endif %}
     {% capture cap %}{{ p.title }}{% if p.misto and p.misto != "" %}, {{ p.misto }}{% endif %}{% if p.rok and p.rok != "" %}, {{ p.rok }}{% endif %}{% endcapture %}
-    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-skup="{{ p.skupina | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
+    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-skup="{{ p.skupina | escape }}" data-pos="{{ p.umisteni | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
       <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
       <span class="no">{{ cap | strip }}</span>
     </button>

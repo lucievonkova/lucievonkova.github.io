@@ -27,7 +27,7 @@
   });
   if (buttons.length) buttons[0].click();
 
-  // Řádky stejné výšky přes celou šířku (jako na výstavní stěně)
+  // Rozmístění galerie: na počítači volně po ploše, na mobilu pod sebou
   var grid = document.querySelector('.grid');
   function ratio(t) {
     var r = parseFloat(t.getAttribute('data-ratio'));
@@ -38,7 +38,8 @@
   function justify() {
     if (!grid) return;
     var vis = tiles.filter(function (t) { return !t.hidden && grid.contains(t); });
-    vis.forEach(function (t) { t.style.marginLeft = ''; t.style.marginRight = ''; t.style.order = ''; });
+    vis.forEach(function (t) { ['marginLeft', 'marginRight', 'order', 'position', 'left', 'top', 'width', 'height'].forEach(function (k) { t.style[k] = ''; }); });
+    grid.style.height = '';
     var W = grid.clientWidth - 1;
     var gap = parseFloat(getComputedStyle(grid).columnGap) || 14;
     // Série (stejná "skupina") drží pohromadě v jedné řadě
@@ -69,28 +70,31 @@
       });
       return;
     }
-    vis.forEach(function (t) { t.classList.remove('skup'); });
-    var target = Math.max(240, Math.min(400, W * 0.3));
-    var row = [], sum = 0, waiting = [];
-    // Nejvýš tři fotky v řadě; řada, která nevyplní celou šířku, je uprostřed
-    function place() {
-      var free = W - gap * (row.length - 1), h = Math.min(free / sum, target * 1.3), m = (free - sum * h) / 2;
-      if (row.length && m > 1) row[0].style.marginLeft = m + 'px';
-      if (row.length && m > 1) row[row.length - 1].style.marginRight = m + 'px';
-      row.forEach(function (t) { t.style.order = ord++; t.style.height = h + 'px'; t.style.width = (ratio(t) * h) + 'px'; });
-      row = []; sum = 0;
-      waiting.forEach(function (u) { groupRow(u, target * 1.3, 14); }); waiting = [];
-    }
-    units.forEach(function (u) {
-      if (u.g && u.t.length > 1) {
-        if (row.length) waiting.push(u); else groupRow(u, target * 1.3, 14);
-        return;
-      }
-      var t = u.t[0];
-      row.push(t); sum += ratio(t);
-      if (row.length === 3 || sum * target + gap * (row.length - 1) >= W) place();
+    // Počítač: volné rozmístění po ploše. Pole "umisteni" u fotky = "zleva šířka" (části celé šířky),
+    // třetí hodnota 1 = nic vedle ní. Bez pole se místo vybere samo. Fotky se nikdy nepřekryjí.
+    var auto = { one: [[0.64, 0.3], [0.05, 0.36], [0.36, 0.32]], more: [[0.02, 0.54], [0.42, 0.56], [0.1, 0.58], [0.38, 0.6]] };
+    var n1 = 0, n2 = 0, placed = [], prevTop = 0, total = 0;
+    var air = W * 0.06, inner = 14, maxH = Math.max(420, Math.min(820, window.innerHeight * 0.85));
+    units.forEach(function (u, k) {
+      var p = (u.t[0].getAttribute('data-pos') || '').trim().split(/\s+/).map(Number);
+      if (!(p[1] > 0)) p = u.t.length > 1 ? auto.more[n2++ % 4] : auto.one[n1++ % 3];
+      var s = 0; u.t.forEach(function (t) { s += ratio(t); });
+      var full = p[1] * W, gaps = inner * (u.t.length - 1);
+      var h = Math.min((full - gaps) / s, maxH), w = s * h + gaps;
+      var x = Math.max(0, Math.min(W - w, p[0] * W + (full - w) / 2));
+      var alone = p[2] === 1, top = k ? prevTop + W * 0.08 : 0;
+      placed.forEach(function (q) {
+        if (alone || q.alone || (x < q.x + q.w + W * 0.045 && x + w + W * 0.045 > q.x)) top = Math.max(top, q.y + q.h + (alone || q.alone ? air * 1.4 : air));
+      });
+      placed.push({ x: x, y: top, w: w, h: h, alone: alone }); prevTop = top; total = Math.max(total, top + h);
+      u.t.forEach(function (t) {
+        var tw = ratio(t) * h;
+        t.classList.remove('skup');
+        t.style.position = 'absolute'; t.style.left = x + 'px'; t.style.top = top + 'px'; t.style.width = tw + 'px'; t.style.height = h + 'px';
+        x += tw + inner;
+      });
     });
-    if (row.length || waiting.length) place();
+    grid.style.position = 'relative'; grid.style.height = total + 'px';
   }
   justify();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(justify, 120); });

@@ -5,6 +5,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "odrazy"
+umisteni: ".02 .60"
 poradi: 6
 pomer: 0.75
 uvodni: false

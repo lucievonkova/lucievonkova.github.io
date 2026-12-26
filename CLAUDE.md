@@ -10,6 +10,7 @@ Web Lucie Brozman Vonkové (fotky a básně). Jekyll na GitHub Pages.
   - `poradi:` číslo pořadí (1 = první)
   - `pomer:` šířka/výška obrázku (např. 0.75, 1.3333)
   - `skupina: "nazev"` – série; fotky se stejnou skupinou a po sobě jdoucím pořadím se zobrazí vedle sebe v jedné řadě
+  - `umisteni: "0.02 0.52"` – místo na ploše na počítači: zleva a šířka (části celé šířky galerie). Třetí číslo `1` = vedle fotky nic nebude. U skupiny se píše jen k první fotce. Bez pole se místo vybere samo; fotky se nikdy nepřekryjí. Na mobilu jdou fotky pod sebou.
   - `serie: ""` nech prázdné (jinak se objeví filtr sérií)
   - `uvodni: true` = hlavní fotka na úvodní stránce (jen jedna)
   - `published: false` = skrytá fotka
