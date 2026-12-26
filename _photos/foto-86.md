@@ -1,11 +1,11 @@
 ---
 image: /media/foto-86.jpg
-title: "23"
+title: "26"
 rok: ""
 misto: ""
 serie: ""
 skupina: "okno-auta"
-poradi: 23
+poradi: 26
 pomer: 0.75
 uvodni: false
 ---

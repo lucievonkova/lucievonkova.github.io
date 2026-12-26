@@ -1,10 +1,10 @@
 ---
 image: /media/foto-71.jpg
-title: "15"
+title: "18"
 rok: ""
 misto: ""
 serie: ""
-poradi: 15
+poradi: 18
 pomer: 1.0364
 uvodni: false
 ---

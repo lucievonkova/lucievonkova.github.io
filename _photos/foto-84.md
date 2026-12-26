@@ -1,11 +1,11 @@
 ---
 image: /media/foto-84.jpg
-title: "17"
+title: "20"
 rok: ""
 misto: ""
 serie: ""
 skupina: "kytara"
-poradi: 17
+poradi: 20
 pomer: 0.75
 uvodni: false
 ---
