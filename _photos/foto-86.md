@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "okno-auta"
-umisteni: ".04 .44"
+umisteni: ".46 .46"
 poradi: 26
 pomer: 0.75
 sirka: 1200

@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-77"
-umisteni: ".14 .25"
+umisteni: ".58 .32"
 poradi: 7
 pomer: 0.8825
 sirka: 1412

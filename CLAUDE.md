@@ -10,7 +10,7 @@ Web Lucie Brozman Vonkové (fotky a básně). Jekyll na GitHub Pages.
   - `poradi:` číslo pořadí (1 = první)
   - `pomer:` šířka/výška obrázku (např. 0.75, 1.3333)
   - `skupina: "nazev"` – série; fotky se stejnou skupinou a po sobě jdoucím pořadím se zobrazí vedle sebe v jedné řadě
-  - `umisteni: "0.02 0.52"` – místo na ploše na počítači: zleva a šířka (části celé šířky galerie). Třetí číslo `1` = vedle fotky nic nebude. U skupiny se píše jen k první fotce. Bez pole se místo vybere samo; fotky se nikdy nepřekryjí. Na mobilu jdou fotky pod sebou.
+  - `umisteni: "0.02 0.52"` – místo na ploše na počítači: zleva a šířka (části celé šířky galerie). Každá fotka má vlastní řádek, vedle sebe jsou jen fotky se stejnou skupinou (přání Lucie). U skupiny se píše jen k první fotce. Bez pole se místo vybere samo; fotky se nikdy nepřekryjí. Na mobilu jdou fotky pod sebou.
   - `popis:` krátký věcný popis toho, co na fotce je (pro vyhledávače a nevidomé; na stránce není vidět)
   - `sirka:` šířka originálu v bodech = existují rychlé kopie v `media/male/`. Doplní ji sám nástroj, ručně nepsat.
   - `serie: ""` nech prázdné (jinak se objeví filtr sérií)
@@ -19,7 +19,7 @@ Web Lucie Brozman Vonkové (fotky a básně). Jekyll na GitHub Pages.
 - `media/` – obrázky `foto-NN.jpg`. Nové číslo = nejvyšší existující + 1.
 - `_poems/*.md` – básně. Pole: `title`, `poradi` (nižší = výš v seznamu, nejnovější mají záporná čísla), `datum`, `verse: |` (text básně, odsazený dvěma mezerami, prázdný řádek = mezera mezi slokami), případně `published: false`.
 - `_data/web.yml` – úvodní stránka (báseň na úvodu, druhá fotka, kontakty, o mně).
-- `index.html`, `assets/style.css`, `assets/site.js` – vzhled a galerie.
+- `index.html`, `assets/style.css`, `assets/site.js` – vzhled a galerie. Úvod, Fotografie, Básně a Kontakt jsou samostatné obrazovky: z úvodu nejde sjet dolů, jde se jen kliknutím v horní liště (přání Lucie).
 
 ## Fotky – pravidla
 - Nové fotky zpracuj: otočit podle EXIF, zmenšit na delší stranu 1600 px, JPEG kvalita 88, uložit jako `media/foto-NN.jpg`. **Nikdy neořezávat.**

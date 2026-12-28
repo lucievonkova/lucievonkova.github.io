@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-79"
-umisteni: ".31 .38 1"
+umisteni: ".31 .38"
 poradi: 12
 pomer: 0.7629
 sirka: 1221

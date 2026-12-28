@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-68"
-umisteni: ".62 .29"
+umisteni: ".56 .32"
 poradi: 22
 pomer: 0.7806
 sirka: 1249

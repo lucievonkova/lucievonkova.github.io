@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "svetla"
-umisteni: "0 .46"
+umisteni: ".48 .48"
 poradi: 13
 pomer: 0.7331
 sirka: 1173

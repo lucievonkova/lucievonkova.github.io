@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "noc"
-umisteni: ".04 .52"
+umisteni: ".04 .54"
 poradi: 8
 pomer: 0.8581
 sirka: 1373

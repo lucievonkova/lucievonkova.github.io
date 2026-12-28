@@ -13,8 +13,8 @@ title: Úvod
 {% assign uvod_fotky = "" | split: "" %}{% if web.uvod_skupina and web.uvod_skupina != "" %}{% assign uvod_fotky = photos | where: "skupina", web.uvod_skupina %}{% endif %}
 {% if uvod_fotky.size > 0 %}
 {% assign rs = 0 %}{% for p in uvod_fotky %}{% assign rs = rs | plus: p.pomer %}{% endfor %}
-<h1 class="jen-ctecka">{{ site.author }} — fotografie a básně</h1>
-<header class="hero hero-serie">
+<h1 class="jen-ctecka">{{ site.author }} – fotografie, básně</h1>
+<header class="hero hero-serie{% if uvod_fotky.size == 1 %} jedna{% endif %}">
   <div class="serie-fotky" style="--rs: {{ rs }}; --n: {{ uvod_fotky.size }}">
     {% for p in uvod_fotky %}{% assign podil = p.pomer | times: 100 | divided_by: rs | round: 1 %}{% assign vyska = p.pomer | times: 100 | round: 1 %}{% capture sz %}min({{ podil }}vw, {{ vyska }}vh){% endcapture %}{% capture at %}style="flex: {{ p.pomer }} 1 0; aspect-ratio: {{ p.pomer }}" fetchpriority="high"{% endcapture %}{% include foto.html foto=p sizes=sz atributy=at %}{% endfor %}
   </div>
@@ -113,6 +113,7 @@ title: Úvod
   <div class="about{% unless has_bio %} solo{% endunless %}">
     {% if has_bio %}<p class="about-text">{{ web.o_mne | strip | escape }}</p>{% endif %}
     <div>
+      {% if web.jmeno and web.jmeno != "" %}<p class="jmeno">{{ web.jmeno }}</p>{% endif %}
       <p class="label" style="margin-bottom:12px">Napište mi</p>
       {% if web.email and web.email != "" %}<a class="contact-big" href="mailto:{{ web.email }}">{{ web.email }}</a>{% endif %}
       <div class="contact-lines">
@@ -125,7 +126,7 @@ title: Úvod
 </section>
 
 <dialog class="lightbox" aria-label="Fotografie" tabindex="-1">
-  <img class="lb-img" src="" alt="">
+  <div class="lb-set"></div>
   <button type="button" class="lb-btn lb-close">Zavřít ✕</button>
   <button type="button" class="lb-btn lb-share">Sdílet</button>
   <button type="button" class="lb-btn lb-prev" aria-label="Předchozí fotografie">←</button>

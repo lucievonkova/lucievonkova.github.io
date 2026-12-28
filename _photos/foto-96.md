@@ -5,8 +5,8 @@ popis: "Fasáda z vlnitého plechu se stíny větví a zlatým odleskem pod tmav
 rok: ""
 misto: ""
 serie: ""
-skupina: "domy"
-umisteni: ".04 .64"
+skupina: "sam-96"
+umisteni: ".08 .32"
 poradi: 4
 pomer: 0.9319
 sirka: 1491

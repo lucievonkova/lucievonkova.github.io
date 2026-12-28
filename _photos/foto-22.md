@@ -5,7 +5,8 @@ popis: "Hranaté bílé stínidlo lampy u šedého závěsu"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-11"
+skupina: "sam-22"
+umisteni: ".46 .46"
 poradi: 18
 pomer: 1.3333
 sirka: 2000

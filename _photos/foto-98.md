@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-98"
-umisteni: ".70 .24"
+umisteni: ".60 .28"
 poradi: 3
 pomer: 0.6788
 sirka: 1086

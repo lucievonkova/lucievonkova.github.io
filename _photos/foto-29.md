@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-29"
-umisteni: ".12 .27"
+umisteni: ".58 .32"
 poradi: 16
 pomer: 0.8230
 sirka: 1646

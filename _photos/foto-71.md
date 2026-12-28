@@ -5,8 +5,8 @@ popis: "Dva tmavé kmeny před stěnou s bílými a tyrkysovými skvrnami"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-71"
-umisteni: ".48 .50"
+skupina: "sam-71"
+umisteni: ".56 .34"
 poradi: 24
 pomer: 1.0364
 sirka: 825

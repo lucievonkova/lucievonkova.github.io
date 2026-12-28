@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-82"
-umisteni: ".62 .28"
+umisteni: ".10 .32"
 poradi: 15
 pomer: 0.7782
 sirka: 1245

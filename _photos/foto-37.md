@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-37"
-umisteni: ".68 .25"
+umisteni: ".58 .30"
 poradi: 35
 pomer: 0.7500
 sirka: 1500

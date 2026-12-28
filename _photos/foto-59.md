@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-59"
-umisteni: ".55 .40"
+umisteni: ".06 .46"
 poradi: 6
 pomer: 1.3734
 sirka: 1758

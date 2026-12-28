@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "kytara"
-umisteni: ".06 .80"
+umisteni: ".10 .80"
 poradi: 19
 pomer: 0.75
 sirka: 1200

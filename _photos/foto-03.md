@@ -6,7 +6,7 @@ rok: ""
 misto: ""
 serie: ""
 skupina: "sam-03"
-umisteni: ".04 .42"
+umisteni: ".08 .48"
 poradi: 23
 pomer: 1.3333
 sirka: 2000

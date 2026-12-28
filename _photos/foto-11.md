@@ -5,8 +5,8 @@ popis: "Betonový roh se šikmými stíny"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-11"
-umisteni: ".48 .50"
+skupina: "sam-11"
+umisteni: ".10 .32"
 poradi: 17
 pomer: 0.7730
 sirka: 1546

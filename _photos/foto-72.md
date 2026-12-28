@@ -5,7 +5,8 @@ popis: "Tmavá větev, spleť proutků a světlý kroužek na černém pozadí"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-71"
+skupina: "sam-72"
+umisteni: ".12 .28"
 poradi: 25
 pomer: 0.8221
 sirka: 536

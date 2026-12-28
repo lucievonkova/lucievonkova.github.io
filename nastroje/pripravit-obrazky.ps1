@@ -88,7 +88,7 @@ Promise.all([document.fonts.load('80px L','aěščřž'),document.fonts.load('22
     x.fillStyle='#f3b397'; x.textBaseline='middle';
     r.forEach(function(t,i){x.fillText(t,120,y+i*lh)});
     x.fillStyle='#706c54'; x.fillRect(120,520,960,1);
-    x.fillStyle='#f4eee0'; x.font='28px L'; x.fillText('Lucie Vonková',120,558);
+    x.fillStyle='#f4eee0'; x.font='28px L'; x.fillText('Lucie Brozman Vonková',120,558);
     out(c,b.f);
   });
 });

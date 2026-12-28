@@ -5,7 +5,8 @@ popis: "Stín kulaté značky na popraskané zdi, na chodníku listí"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-44"
+skupina: "sam-21"
+umisteni: ".08 .46"
 poradi: 34
 pomer: 1.3333
 sirka: 2000

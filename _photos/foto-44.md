@@ -5,8 +5,8 @@ popis: "Hrábě a spadané listí u zdi se stíny větví a nápisy křídou"
 rok: ""
 misto: ""
 serie: ""
-skupina: "serie-44"
-umisteni: ".02 .56"
+skupina: "sam-44"
+umisteni: ".58 .30"
 poradi: 33
 pomer: 0.7500
 sirka: 1200

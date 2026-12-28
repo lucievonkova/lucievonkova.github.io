@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if page.collection == "poems" %}
-  {% capture titulek %}{{ page.title }} — báseň — {{ site.author }}{% endcapture %}
+  {% capture titulek %}{{ page.title }} – báseň – {{ site.author }}{% endcapture %}
   {% assign nazev = page.title %}
   {% assign ukazka = page.verse | strip | newline_to_br | normalize_whitespace | replace: "<br /> <br />", "<br />" | replace: "<br />", " /" | replace: " / /", " /" | normalize_whitespace | truncate: 130, "…" %}
-  {% capture popis %}{{ page.title }}, báseň Lucie Vonkové: {{ ukazka }}{% endcapture %}
+  {% capture popis %}{{ page.title }}, báseň Lucie Brozman Vonkové: {{ ukazka }}{% endcapture %}
   {% assign slug = page.url | remove: "/basne/" | remove: ".html" | remove: "/" %}
   {% assign nahled = "/media/sdileni/" | append: slug | append: ".jpg" %}
   {% assign nahled_je = site.static_files | where: "path", nahled | first %}
   {% unless nahled_je %}{% assign nahled = "/media/sdileni/uvod.jpg" %}{% endunless %}
   {% else %}
-  {% capture titulek %}{{ site.author }} — fotografie a básně{% endcapture %}
+  {% capture titulek %}{{ site.author }} – fotografie, básně{% endcapture %}
   {% assign nazev = titulek %}
   {% assign popis = site.description %}
   {% assign nahled = "/media/sdileni/uvod.jpg" %}
@@ -33,6 +33,14 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.className = 'js';</script>
+  {% if page.url == "/" or page.url == "/index.html" %}<script>
+  // Úvod, Fotografie, Básně a Kontakt jsou samostatné obrazovky – podle adresy se ukáže jen jedna
+  window.CAST = function () {
+    var h = location.hash.slice(1);
+    return /^foto-/.test(h) ? 'fotografie' : /^(fotografie|basne|kontakt)$/.test(h) ? h : 'uvod';
+  };
+  document.documentElement.setAttribute('data-cast', CAST());
+  </script>{% endif %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"WebSite","name":{{ site.author | jsonify }},"url":"{{ site.url }}/","inLanguage":"cs"},
@@ -48,7 +56,7 @@
   <a class="preskocit" href="#top">Přeskočit na obsah</a>
   {% assign home = '/' | relative_url %}
   <nav class="nav{% if page.collection == 'poems' %} solid{% elsif site.data.web.uvod_skupina and site.data.web.uvod_skupina != '' %} tmava{% endif %}" aria-label="Hlavní navigace">
-    <a class="logo" href="{{ home }}#top">{{ site.title }}</a>
+    <a class="logo" href="{{ home }}#top">{{ site.data.web.jmeno | default: site.title }}</a>
     <div class="links">
       <a href="{{ home }}#fotografie">Fotografie</a>
       <a href="{{ home }}#basne"{% if page.collection == "poems" %} aria-current="page"{% endif %}>Básně</a>
@@ -61,7 +69,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>© {{ site.time | date: "%Y" }} {{ site.author }}</span>
+    <span>© {{ site.time | date: "%Y" }} {{ site.data.web.jmeno | default: site.author }}</span>
     <span>Fotografie a texty prosím nepoužívejte bez svolení</span>
   </footer>
 

@@ -483,3 +483,52 @@ picture source { display: none; }
   .lb-prev, .lb-next { min-width: 60px; min-height: 56px; }
 }
 @media (max-width: 350px) { .nav { gap: 10px; } .logo { font-size: 15px; } .links { gap: 10px; } .links a { letter-spacing: .02em; font-size: 10.5px; } }
+
+/* Úvod, Fotografie, Básně a Kontakt jako samostatné obrazovky (přepíná horní lišta) */
+html[data-cast]:not([data-cast="uvod"]) .hero,
+html[data-cast]:not([data-cast="fotografie"]) #fotografie,
+html[data-cast]:not([data-cast="basne"]) #basne,
+html[data-cast]:not([data-cast="kontakt"]) #kontakt,
+html[data-cast="uvod"] .site-footer { display: none; }
+html[data-cast="kontakt"] #kontakt { min-height: calc(100svh - 80px); }
+html[data-cast="uvod"] .hero.hero-serie { display: flex; min-height: 100svh; align-items: center; justify-content: center; }
+@media (max-width: 760px) {
+  html[data-cast="kontakt"] #kontakt { min-height: calc(100svh - 125px); }
+  html[data-cast="uvod"] .hero.hero-serie { padding: 64px 12px; }
+  html[data-cast="uvod"] .serie-fotky { width: min(100%, calc((100svh - 128px) * var(--rs))); }
+}
+/* na úvodu jsou odkazy jediná cesta dál, proto výraznější */
+html[data-cast="uvod"] .links a { opacity: 1; }
+@media (min-width: 761px) { html[data-cast="uvod"] .links a { font-size: 14px; letter-spacing: .14em; } }
+@media (min-width: 360px) and (max-width: 760px) { html[data-cast="uvod"] .links a { font-size: 12px; letter-spacing: .03em; } }
+
+/* celé jméno v Kontaktu */
+.jmeno { font-family: var(--serif); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.3; color: var(--fg); margin-bottom: 36px; }
+
+/* Zvětšené dvojice a série: celé vedle sebe, stejně vysoké, co největší */
+.lb-set { --g: clamp(8px, 1.2vw, 20px); --w: 92vw; --h: 84vh; display: flex; align-items: center; justify-content: center; gap: var(--g); }
+.lb-set.vic .lb-img { flex: 0 0 auto; width: auto; max-width: none; max-height: none; height: min(var(--h), calc((var(--w) - (var(--n) - 1) * var(--g)) / var(--rs))); }
+@media (max-width: 760px) { .lb-set { --g: 6px; --w: calc(100vw - 16px); --h: calc(100dvh - 132px); } }
+
+/* Vlevo nahoře celé jméno (vede na úvod), vpravo na stejném řádku odkazy – i na mobilu */
+.logo { white-space: nowrap; transition: color var(--t); }
+.logo:hover { color: var(--accent-text); }
+@media (max-width: 480px) {
+  .nav { gap: 10px; padding-left: 16px; padding-right: 16px; }
+  .logo { font-size: clamp(13.8px, 3.85vw, 17px); letter-spacing: 0; }
+  .links { gap: clamp(8px, 2.3vw, 12px); }
+  .links a, html[data-cast="uvod"] .links a { font-size: clamp(10px, 2.75vw, 11.5px); letter-spacing: .01em; }
+}
+@media (max-width: 350px) { .logo { font-size: 15px; line-height: 1.2; white-space: normal; width: min-content; min-width: 7.2em; } }
+
+/* Jediná fotka na úvodu: celá (neořezaná), bez posouvání a co největší.
+   Když je po stranách dost místa pro jméno a odkazy, má celou výšku obrazovky, jinak začíná pod lištou. */
+.hero.jedna .serie-fotky img { flex-grow: 1 !important; }
+@media (min-width: 761px) {
+  html[data-cast="uvod"] .hero.hero-serie.jedna { height: 100svh; min-height: 0; padding: 0; align-items: flex-end; }
+  html[data-cast="uvod"] .hero.jedna .serie-fotky { flex: 0 0 auto; width: min(100vw, max(calc((100svh - 80px) * var(--rs)), min(calc(100svh * var(--rs)), calc(100vw - 780px)))); }
+}
+@media (max-width: 760px) {
+  html[data-cast="uvod"] .hero.hero-serie.jedna { padding: 64px 0 0; }
+  html[data-cast="uvod"] .hero.jedna .serie-fotky { width: min(100%, calc((100svh - 64px) * var(--rs))); }
+}
