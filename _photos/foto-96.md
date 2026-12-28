@@ -1,12 +1,14 @@
 ---
 image: /media/foto-96.jpg
-title: "03"
+title: "04"
+popis: "Fasáda z vlnitého plechu se stíny větví a zlatým odleskem pod tmavě modrou oblohou"
 rok: ""
 misto: ""
 serie: ""
-skupina: "sam-96"
-umisteni: ".66 .28"
-poradi: 3
+skupina: "domy"
+umisteni: ".04 .64"
+poradi: 4
 pomer: 0.9319
+sirka: 1491
 uvodni: false
 ---

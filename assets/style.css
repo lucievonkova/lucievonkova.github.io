@@ -6,13 +6,16 @@
 @font-face { font-family: "Lora"; src: url("fonts/lora-400-italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
-  --bg: #ebe4d6;       /* béžová */
-  --bg2: #ddd4c1;      /* khaki-béžová pro střídání sekcí */
-  --fg: #2b2620;       /* tmavě hnědá místo černé */
-  --soft: #4a4238;     /* běžný text */
-  --mute: #6f6555;     /* popisky */
-  --line: #cdc2ad;
-  --accent: #a4553a;   /* terakota */
+  color-scheme: dark;
+  --bg: #524f3a;       /* khaki, hnědozelená */
+  --bg2: #474432;      /* tmavší odstín pro střídání sekcí */
+  --fg: #f4eee0;       /* teplá světlá místo bílé */
+  --soft: #e7e0cf;     /* běžný text */
+  --mute: #cfcab6;     /* popisky */
+  --line: #706c54;
+  --accent: #e39a7b;   /* terakota, světlejší kvůli tmavému pozadí */
+  --accent-text: #f3b397; /* terakota pro drobné písmo (lépe čitelná) */
+  --t: .3s ease;       /* jednotné přechody */
   --light: #f4efe6;    /* světlý text na fotce */
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --serif: "Lora", Georgia, serif;
@@ -27,7 +30,7 @@ body {
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
 a { color: inherit; text-decoration: none; }
-a:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; }
 img { display: block; max-width: 100%; }
 h1, h2, p { margin: 0; }
 .label { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); }
@@ -38,13 +41,15 @@ h1, h2, p { margin: 0; }
   position: fixed; inset: 0 0 auto; z-index: 20;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 16px var(--pad); border-bottom: 1px solid transparent;
-  transition: background .4s, border-color .4s;
+  transition: padding var(--t), background-color var(--t), border-color var(--t);
 }
-.nav.solid { color: var(--fg); background: rgba(235, 228, 214, .9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: var(--line); }
+.nav.solid { color: var(--fg); background-color: rgba(82, 79, 58, .9); border-color: var(--line); }
+.nav.scrolled { color: var(--fg); padding-top: 6px; padding-bottom: 6px; background-color: rgba(82, 79, 58, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-color: var(--line); }
 .logo { font-family: var(--serif); font-size: 19px; letter-spacing: .01em; padding: 8px 0; }
 .links { display: flex; gap: clamp(16px, 3vw, 36px); }
-.links a { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .72; padding: 12px 0; transition: opacity .2s; }
-.links a:hover, .links a[aria-current="page"] { opacity: 1; }
+.links a { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; padding: 12px 0; transition: opacity var(--t), color var(--t); }
+.links a:hover { opacity: 1; }
+.links a[aria-current] { opacity: 1; color: var(--accent-text); }
 
 /* Úvodní fotka */
 .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }
@@ -76,7 +81,7 @@ h1, h2, p { margin: 0; }
   font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
   transition: background .25s, color .25s, border-color .25s;
 }
-.btn:hover { background: var(--accent); color: var(--light); border-color: var(--accent); }
+.btn:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 
 /* Sekce */
 .section { padding: clamp(80px, 10vw, 140px) var(--pad); }
@@ -92,32 +97,34 @@ h1, h2, p { margin: 0; }
 .tile {
   break-inside: avoid; margin: 0 0 clamp(12px, 1.6vw, 22px); position: relative; overflow: hidden;
   background: var(--bg2); display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
-  opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease;
 }
-.tile.in { opacity: 1; transform: none; }
-.tile img { width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .6s; filter: saturate(.92); }
-.tile:hover img { transform: scale(1.025); filter: saturate(1); }
+.js .tile { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .tile.in { opacity: 1; transform: none; }
+.tile picture { display: contents; }
+.tile img { width: 100%; height: auto; transition: transform .6s ease, filter .6s ease; filter: saturate(.92); }
+@media (hover: hover) { .tile:hover img { transform: scale(1.012); filter: saturate(1); } }
 .tile .no {
   position: absolute; left: 10px; bottom: 10px; font-size: 10px; letter-spacing: .16em; color: var(--light);
   background: rgba(43,38,32,.55); padding: 4px 8px; opacity: 0; transition: opacity .3s;
 }
-.tile:hover .no { opacity: 1; }
+.tile:hover .no, .tile:focus-visible .no { opacity: 1; }
 .photo[hidden] { display: none; }
 .series { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .series-btn { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); cursor: pointer; }
 .series-btn:hover, .series-btn[aria-pressed="true"] { color: var(--fg); }
 
 /* Prohlížení fotek */
-.lightbox { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; background: rgba(235,228,214,.98); color: var(--fg); }
-.lightbox::backdrop { background: rgba(235,228,214,.98); }
+.lightbox { border: 0; padding: 0; margin: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: var(--bg); color: var(--fg); touch-action: pan-y pinch-zoom; }
+.lightbox::backdrop { background: var(--bg); }
 .lightbox[open] { display: flex; align-items: center; justify-content: center; }
 .lightbox:focus { outline: none; }
-.lb-img { max-width: 90vw; max-height: 84vh; object-fit: contain; box-shadow: 0 24px 60px rgba(60,45,30,.22); user-select: none; }
-.lb-btn { position: absolute; background: none; border: 0; color: var(--fg); opacity: .65; cursor: pointer; font: inherit; padding: 18px; transition: opacity .2s; }
+.lb-img { max-width: 90vw; max-height: 84vh; object-fit: contain; box-shadow: 0 24px 60px rgba(0,0,0,.3); user-select: none; }
+.lb-btn { position: absolute; background: none; border: 0; color: var(--fg); opacity: .75; cursor: pointer; font: inherit; padding: 18px; transition: opacity var(--t); }
 .lb-btn:hover { opacity: 1; }
-.lb-close { top: 8px; right: 8px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.lb-close, .lb-share { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
 .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 26px; font-family: var(--serif); }
 .lb-prev { left: 4px; } .lb-next { right: 4px; }
+.lb-close { top: 4px; right: 4px; } .lb-share { top: 4px; left: 4px; }
 .lb-cap { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .18em; color: var(--mute); }
 
 /* Básně */
@@ -125,9 +132,15 @@ h1, h2, p { margin: 0; }
 .poem-list li { break-inside: avoid; border-bottom: 1px solid var(--line); }
 .poem-list a {
   display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 16px 0;
-  font-family: var(--serif); font-size: clamp(18px, 1.5vw, 21px); color: var(--soft); transition: color .2s, padding .3s;
+  font-family: var(--serif); font-size: clamp(18px, 1.5vw, 21px); color: var(--soft); transition: color var(--t); position: relative;
 }
-.poem-list a:hover { color: var(--accent); padding-left: 8px; }
+.poem-list a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--t); }
+.poem-list .nazev { min-width: 0; overflow-wrap: break-word; transition: transform var(--t); }
+.poem-list a:hover, .poem-list a:focus-visible { color: var(--accent-text); }
+.poem-list a:hover::after, .poem-list a:focus-visible::after { transform: scaleX(1); }
+.poem-list a:hover .nazev { transform: translateX(8px); }
+/* přečtená báseň: malá terakotová tečka */
+.poem-list a.prectena::before { content: ""; order: 2; flex: 0 0 auto; align-self: center; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: .7; }
 .poem-list .year { font-family: var(--sans); font-size: 11px; letter-spacing: .14em; color: var(--mute); font-variant-numeric: tabular-nums; }
 
 .verse { font-family: var(--serif); font-size: clamp(18px, 1.5vw, 20px); line-height: 1.65; color: var(--soft); }
@@ -140,37 +153,38 @@ h1, h2, p { margin: 0; }
 .poem-title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 48px); line-height: 1.15; margin-bottom: 44px; color: var(--accent); }
 .poem-date { margin-top: 40px; }
 .poem-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 88px; padding-top: 20px; border-top: 1px solid var(--line); }
-.poem-nav a { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding: 10px 0; transition: color .2s; }
+.poem-nav a { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding: 10px 0; transition: color var(--t); }
 .poem-nav a:hover { color: var(--accent); }
 
 /* O mně / kontakt */
 .about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 96px); align-items: end; }
 .about-text { font-family: var(--serif); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; color: var(--soft); white-space: pre-line; max-width: 560px; }
-.contact-big { font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.15; display: inline-block; padding: 4px 0; overflow-wrap: anywhere; transition: color .2s; }
+.contact-big { font-family: var(--serif); font-style: italic; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.15; display: inline-block; padding: 4px 0; overflow-wrap: anywhere; transition: color var(--t); }
 .contact-big:hover { color: var(--accent); }
 .contact-lines { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 28px; }
-.contact-lines a, .contact-lines span { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding: 8px 0; transition: color .2s; }
+.contact-lines a, .contact-lines span { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); padding: 8px 0; transition: color var(--t); }
 .contact-lines a:hover { color: var(--accent); }
 
 .site-footer {
   background: var(--bg2);
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
   padding: 28px var(--pad); border-top: 1px solid var(--line);
-  font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--mute);
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute);
 }
 
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; }
   .logo { font-size: 17px; }
   .links { gap: 14px; }
-  .links a { font-size: 10px; letter-spacing: .12em; }
+  .links a { font-size: 11px; letter-spacing: .06em; }
   .hero-side { max-width: none; }
   .lb-prev, .lb-next { top: auto; bottom: 4px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero > img { animation: none; transform: none; }
-  .tile { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .tile { opacity: 1; transform: none; }
+  .tile:hover img, .poem-list a:hover .nazev { transform: none; }
 }
 
 .hero-txt .label { color: #e3d6c4; }
@@ -184,21 +198,21 @@ h1, h2, p { margin: 0; }
 .poem-side {
   position: fixed; top: 50%; transform: translateY(-50%); z-index: 10;
   display: flex; align-items: center; gap: 12px; padding: 16px var(--pad);
-  font-family: var(--serif); font-size: 28px; color: var(--mute); transition: color .2s;
+  font-family: var(--serif); font-size: 28px; color: var(--mute); transition: color var(--t);
 }
 .poem-side:hover { color: var(--accent); }
 .poem-side-prev { left: 0; }
 .poem-side-next { right: 0; }
 .poem-side-title {
   font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
-  max-width: 180px; opacity: 0; transition: opacity .25s; line-height: 1.4;
+  max-width: 180px; opacity: 0; transition: opacity var(--t); line-height: 1.4;
 }
 .poem-side-next .poem-side-title { text-align: right; }
 .poem-side:hover .poem-side-title, .poem-side:focus-visible .poem-side-title { opacity: 1; }
 @media (max-width: 1100px) { .poem-side-title { display: none; } }
 @media (max-width: 760px) {
   .poem-side { top: auto; bottom: 16px; transform: none; font-size: 24px; padding: 10px 16px;
-    background: rgba(235,228,214,.92); border: 1px solid var(--line); }
+    background: rgba(82, 79, 58,.92); border: 1px solid var(--line); }
   .poem-side-prev { left: 16px; } .poem-side-next { right: 16px; }
   .poem-page { padding-bottom: 120px; }
 }
@@ -208,14 +222,14 @@ h1, h2, p { margin: 0; }
 .poem-side > span[aria-hidden="true"] {
   display: inline-flex; align-items: center; justify-content: center;
   width: 56px; height: 56px; border: 1px solid var(--soft); border-radius: 50%;
-  font-size: 24px; line-height: 1; background: rgba(235,228,214,.7); transition: background .2s, color .2s, border-color .2s;
+  font-size: 24px; line-height: 1; background: rgba(82, 79, 58,.7); transition: background-color var(--t), color var(--t), border-color var(--t);
 }
-.poem-side:hover > span[aria-hidden="true"] { background: var(--accent); border-color: var(--accent); color: var(--light); }
+.poem-side:hover > span[aria-hidden="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .poem-side-title { opacity: 1; color: var(--mute); }
 .poem-side:hover .poem-side-title { color: var(--accent); }
 @media (max-width: 760px) {
   .poem-side { background: none; border: 0; padding: 0; }
-  .poem-side > span[aria-hidden="true"] { width: 52px; height: 52px; background: rgba(235,228,214,.95); }
+  .poem-side > span[aria-hidden="true"] { width: 52px; height: 52px; background: rgba(82, 79, 58,.95); }
 }
 
 
@@ -270,20 +284,17 @@ h1, h2, p { margin: 0; }
 .hero-frame > img { width: auto; height: auto; max-width: min(88vw, 1100px); max-height: calc(100svh - 84px - clamp(28px, 6vh, 64px) - 24px); }
 @media (max-width: 760px) { .hero { padding-bottom: 0; } .hero-frame > img { max-width: 100%; max-height: none; width: 100%; } }
 
-/* Horní lišta odjíždí spolu se stránkou (nezůstává nad fotkami) */
-.nav, .nav.solid { position: absolute; }
-
 
 /* Úvodní dvojice fotek s básní uprostřed */
 .hero-diptych .dip { display: grid; grid-template-columns: auto minmax(220px, 320px) auto; align-items: center; gap: clamp(20px, 3vw, 48px); }
 .hero-diptych .dip img { display: block; width: auto; height: auto;
   max-height: calc(100svh - 84px - clamp(28px, 6vh, 64px) - 24px);
   max-width: calc((100vw - 2 * var(--pad, 56px) - 320px - 2 * clamp(20px, 3vw, 48px)) / 2); }
-.dip-poem { color: #2b2620; }
-.dip-poem .hero-poem { color: #2b2620; font-family: var(--serif); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; max-width: none; margin: 0; text-shadow: none; }
+.dip-poem { color: var(--fg); }
+.dip-poem .hero-poem { color: var(--fg); font-family: var(--serif); font-size: clamp(15px, 1.2vw, 18px); line-height: 1.65; max-width: none; margin: 0; text-shadow: none; }
 .dip-poem .hero-poem .l { display: block; }
 .dip-poem .hero-poem .gap { display: block; height: .9em; }
-.dip-poem .label { margin-top: 18px; color: #2b2620; opacity: .75; }
+.dip-poem .label { margin-top: 18px; color: var(--fg); opacity: .75; }
 @media (max-width: 760px) {
   .hero-diptych { padding-bottom: 0; }
   .hero-diptych .dip { grid-template-columns: 1fr; gap: 0; width: 100%; }
@@ -295,9 +306,9 @@ h1, h2, p { margin: 0; }
 @media (max-width: 760px) { .hero-diptych .dip.single { grid-template-columns: 1fr; gap: 0; } .hero-diptych .dip.single img { max-width: 100%; } }
 
 /* Čitelnější báseň na úvodní stránce: rovné písmo, větší, tmavší */
-.dip-poem .hero-poem { font-style: normal; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; color: #1d1915; font-weight: 400; letter-spacing: 0; }
+.dip-poem .hero-poem { font-style: normal; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.6; color: var(--fg); font-weight: 400; letter-spacing: 0; }
 .dip-poem .hero-poem .l { padding-left: 0; text-indent: 0; }
-.dip-poem .label { color: #1d1915; opacity: .85; font-size: 12px; }
+.dip-poem .label { color: var(--fg); opacity: .85; font-size: 12px; }
 @media (max-width: 760px) { .dip-poem .hero-poem { font-size: 18px; } }
 
 /* Báseň zarovnaná k dolnímu okraji fotky, blíž k ní */
@@ -376,7 +387,7 @@ h1, h2, p { margin: 0; }
 @media (max-width: 760px) { .hero-frame.on-photo .hero-txt { top: auto; bottom: 18px; left: 16px; right: 16px; max-width: none; } .hero-frame.on-photo .hero-poem { font-size: 16px; } }
 @media (min-width: 761px) { .hero-frame.on-photo .hero-txt { top: 52%; right: 4.5%; } .hero-frame.on-photo .hero-poem { font-size: clamp(17px, 1.4vw, 21px); } }
 @media (max-width: 760px) { .hero-diptych .dip.single .dip-poem .hero-poem { font-size: 16px; } }
-.hero-diptych .dip-poem .label { text-transform: none; letter-spacing: 0; font-size: 13px; color: #4a4339; opacity: .8; margin-top: 18px; }
+.hero-diptych .dip-poem .label { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--soft); opacity: .8; margin-top: 18px; }
 
 /* úvod: fotka a báseň jako vyvážená dvojice uprostřed */
 @media (min-width: 761px) {
@@ -414,7 +425,7 @@ h1, h2, p { margin: 0; }
   .hero-diptych .dip-stack .dip-poem.under .hero-poem .l { white-space: nowrap; }
 }
 
-/* úvod: série fotek vedle sebe na světlém pozadí a vedle nich báseň */
+/* úvod: série fotek vedle sebe na pozadí webu a vedle nich báseň */
 .nav.tmava { color: var(--fg); }
 .hero.hero-serie { --mezera: clamp(8px, 1vw, 14px); background: var(--bg); align-items: flex-end; justify-content: center;
   gap: clamp(28px, 3.5vw, 60px); padding: 92px var(--pad) clamp(28px, 5vh, 56px); }
@@ -435,3 +446,40 @@ h1, h2, p { margin: 0; }
 
 /* galerie na počítači: vzdušnější mezery mezi fotkami (dvojice a série zůstávají u sebe) */
 @media (min-width: 700px) { .grid { gap: clamp(24px, 3.4vw, 60px); } }
+
+/* Navigace v rámci stránky: sekce končí přesně nahoře, nadpis je pod lištou díky odsazení sekce */
+html { scroll-padding-top: 56px; }
+.section[id] { scroll-margin-top: -56px; }
+#top { scroll-margin-top: 0; }
+main:focus { outline: none; }
+.preskocit { position: fixed; left: 8px; top: -60px; z-index: 30; padding: 10px 16px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
+.preskocit:focus { top: 8px; }
+/* text jen pro čtečky a vyhledávače */
+.jen-ctecka { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Úvodní dvojice a <picture> */
+.serie-fotky picture { display: contents; }
+picture source { display: none; }
+
+/* Náhodná báseň */
+.sec-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.nahodna { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--accent-text); padding: 8px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size var(--t); }
+.nahodna:hover { background-size: 100% 1px; }
+.poem-nahodna { text-align: center; margin-top: 20px; }
+
+/* Dlouhé názvy a slova se na mobilu zalomí, nepřetečou */
+.poem-title { overflow-wrap: break-word; text-wrap: balance; }
+.verse .l { overflow-wrap: break-word; }
+
+@media (max-width: 760px) {
+  .nav { padding-top: 10px; padding-bottom: 10px; }
+  .nav.scrolled { padding-top: 2px; padding-bottom: 2px; }
+  .section { padding-top: 72px; padding-bottom: 72px; }
+  .poem-page { padding-top: 104px; }
+  .poem-nav { margin-top: 64px; }
+  .poem-nav a { letter-spacing: .08em; }
+  .lb-img { max-width: 100vw; max-height: calc(100dvh - 132px); }
+  .lb-cap { bottom: 24px; }
+  .lb-prev, .lb-next { min-width: 60px; min-height: 56px; }
+}
+@media (max-width: 350px) { .nav { gap: 10px; } .logo { font-size: 15px; } .links { gap: 10px; } .links a { letter-spacing: .02em; font-size: 10.5px; } }

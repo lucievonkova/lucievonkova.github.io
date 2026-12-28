@@ -15,9 +15,10 @@ layout: default
     {% if page.datum and page.datum != "" %}<p class="label poem-date">{{ page.datum }}</p>{% endif %}
     <nav class="poem-nav" aria-label="Další básně">
       <a href="{{ poems[prev_i].url | relative_url }}" rel="prev">← Předchozí</a>
-      <a href="{{ '/' | relative_url }}#basne">Všechny básně</a>
+      <a href="{{ '/' | relative_url }}#basne" data-zpet>Všechny básně</a>
       <a href="{{ poems[next_i].url | relative_url }}" rel="next">Další →</a>
     </nav>
+    <p class="poem-nahodna"><a class="nahodna" data-nahodna href="{{ poems[next_i].url | relative_url }}">Náhodná báseň</a></p>
   </article>
   <a class="poem-side poem-side-prev" href="{{ poems[prev_i].url | relative_url }}" aria-label="Předchozí báseň: {{ poems[prev_i].title | escape }}"><span aria-hidden="true">←</span><span class="poem-side-title">{{ poems[prev_i].title }}</span></a>
   <a class="poem-side poem-side-next" href="{{ poems[next_i].url | relative_url }}" aria-label="Další báseň: {{ poems[next_i].title | escape }}"><span class="poem-side-title">{{ poems[next_i].title }}</span><span aria-hidden="true">→</span></a>

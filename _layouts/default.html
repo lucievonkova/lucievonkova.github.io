@@ -3,14 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.collection == "poems" %}{{ page.title }} — {% endif %}{{ site.author }} — fotografie a básně</title>
-  <meta name="description" content="{{ site.description }}">
-  <meta name="theme-color" content="#ebe4d6">
+  {% if page.collection == "poems" %}
+  {% capture titulek %}{{ page.title }} — báseň — {{ site.author }}{% endcapture %}
+  {% assign nazev = page.title %}
+  {% assign ukazka = page.verse | strip | newline_to_br | normalize_whitespace | replace: "<br /> <br />", "<br />" | replace: "<br />", " /" | replace: " / /", " /" | normalize_whitespace | truncate: 130, "…" %}
+  {% capture popis %}{{ page.title }}, báseň Lucie Vonkové: {{ ukazka }}{% endcapture %}
+  {% assign slug = page.url | remove: "/basne/" | remove: ".html" | remove: "/" %}
+  {% assign nahled = "/media/sdileni/" | append: slug | append: ".jpg" %}
+  {% assign nahled_je = site.static_files | where: "path", nahled | first %}
+  {% unless nahled_je %}{% assign nahled = "/media/sdileni/uvod.jpg" %}{% endunless %}
+  {% else %}
+  {% capture titulek %}{{ site.author }} — fotografie a básně{% endcapture %}
+  {% assign nazev = titulek %}
+  {% assign popis = site.description %}
+  {% assign nahled = "/media/sdileni/uvod.jpg" %}
+  {% endif %}
+  {% assign adresa = page.url | replace: "index.html", "" | absolute_url %}
+  <title>{{ titulek | escape }}</title>
+  <meta name="description" content="{{ popis | escape }}">
+  <link rel="canonical" href="{{ adresa }}">
+  <meta property="og:type" content="{% if page.collection == "poems" %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.author | escape }}">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:title" content="{{ nazev | escape }}">
+  <meta property="og:description" content="{{ popis | escape }}">
+  <meta property="og:url" content="{{ adresa }}">
+  <meta property="og:image" content="{{ nahled | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.className = 'js';</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"WebSite","name":{{ site.author | jsonify }},"url":"{{ site.url }}/","inLanguage":"cs"},
+    {"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ site.url }}/"}
+  ]}
+  </script>
+  <meta name="theme-color" content="#524f3a">
   <link rel="preload" href="{{ '/assets/fonts/lora-400.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/inter-400.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
 </head>
 <body>
+  <a class="preskocit" href="#top">Přeskočit na obsah</a>
   {% assign home = '/' | relative_url %}
   <nav class="nav{% if page.collection == 'poems' %} solid{% elsif site.data.web.uvod_skupina and site.data.web.uvod_skupina != '' %} tmava{% endif %}" aria-label="Hlavní navigace">
     <a class="logo" href="{{ home }}#top">{{ site.title }}</a>
@@ -21,7 +56,7 @@
     </div>
   </nav>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
 {{ content }}
   </main>
 
@@ -30,6 +65,7 @@
     <span>Fotografie a texty prosím nepoužívejte bez svolení</span>
   </footer>
 
+  <script>window.BASNE = [{% assign vse = site.poems | sort: "poradi", "last" %}{% for p in vse %}{{ p.url | relative_url | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}];</script>
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>
 </html>

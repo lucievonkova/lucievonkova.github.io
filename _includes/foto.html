@@ -1,0 +1,4 @@
+{%- comment -%} Fotka v rychlém formátu WebP; bez pole "sirka" se použije původní JPG {%- endcomment -%}
+{%- assign f = include.foto -%}
+{%- assign zaklad = f.image | replace: "/media/", "/media/male/" | remove: ".jpg" | relative_url -%}
+<picture>{% if f.sirka %}<source type="image/webp" sizes="{{ include.sizes }}" srcset="{% if f.sirka > 480 %}{{ zaklad }}-480.webp 480w, {% endif %}{% if f.sirka > 960 %}{{ zaklad }}-960.webp 960w, {% endif %}{{ zaklad }}-{{ f.sirka }}.webp {{ f.sirka }}w">{% endif %}<img src="{{ f.image | relative_url }}" alt="{{ f.popis | default: f.title | escape }}"{% if f.pomer %} width="{{ f.pomer | times: 1000 | round }}" height="1000"{% endif %} {{ include.atributy }}></picture>

@@ -1,6 +1,7 @@
 title: lucie.vonkova
 author: Lucie Vonková
 lang: cs
+url: "https://lucievonkova.cz"
 description: Fotografie a básně Lucie Vonkové
 
 # Pokud web poběží na adrese typu uzivatel.github.io/nazev-repozitare,
@@ -26,3 +27,4 @@ exclude:
   - pages.yml.txt
   - CLAUDE.md
   - nove-fotky
+  - nastroje

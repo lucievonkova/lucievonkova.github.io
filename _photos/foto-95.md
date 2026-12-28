@@ -1,12 +1,14 @@
 ---
 image: /media/foto-95.jpg
-title: "01"
+title: "08"
+popis: "Svítící koule ze světelných řetězů v noční zahradě, vedle ní holý strom"
 rok: ""
 misto: ""
 serie: ""
 skupina: "noc"
-umisteni: ".02 .52"
-poradi: 1
+umisteni: ".04 .52"
+poradi: 8
 pomer: 0.8581
+sirka: 1373
 uvodni: false
 ---

@@ -1,11 +1,13 @@
 ---
 image: /media/foto-22.jpg
-title: "16"
+title: "18"
+popis: "Hranaté bílé stínidlo lampy u šedého závěsu"
 rok: ""
 misto: ""
 serie: ""
 skupina: "serie-11"
-poradi: 16
+poradi: 18
 pomer: 1.3333
+sirka: 2000
 uvodni: false
 ---

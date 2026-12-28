@@ -13,9 +13,10 @@ title: Úvod
 {% assign uvod_fotky = "" | split: "" %}{% if web.uvod_skupina and web.uvod_skupina != "" %}{% assign uvod_fotky = photos | where: "skupina", web.uvod_skupina %}{% endif %}
 {% if uvod_fotky.size > 0 %}
 {% assign rs = 0 %}{% for p in uvod_fotky %}{% assign rs = rs | plus: p.pomer %}{% endfor %}
+<h1 class="jen-ctecka">{{ site.author }} — fotografie a básně</h1>
 <header class="hero hero-serie">
   <div class="serie-fotky" style="--rs: {{ rs }}; --n: {{ uvod_fotky.size }}">
-    {% for p in uvod_fotky %}<img src="{{ p.image | relative_url }}" alt="{{ p.skupina | capitalize | escape }} {{ forloop.index }}" style="flex: {{ p.pomer }} 1 0; aspect-ratio: {{ p.pomer }}">{% endfor %}
+    {% for p in uvod_fotky %}{% assign podil = p.pomer | times: 100 | divided_by: rs | round: 1 %}{% assign vyska = p.pomer | times: 100 | round: 1 %}{% capture sz %}min({{ podil }}vw, {{ vyska }}vh){% endcapture %}{% capture at %}style="flex: {{ p.pomer }} 1 0; aspect-ratio: {{ p.pomer }}" fetchpriority="high"{% endcapture %}{% include foto.html foto=p sizes=sz atributy=at %}{% endfor %}
   </div>
   {% if has_poem %}<div class="serie-basen">{{ hero_poem }}</div>{% endif %}
 </header>
@@ -65,13 +66,14 @@ title: Úvod
   {% assign singles = "" | split: "" %}{% assign paired = "" | split: "" %}
   {% for p in photos %}{% if p.dvojice and p.dvojice != "" %}{% assign paired = paired | push: p %}{% else %}{% assign singles = singles | push: p %}{% endif %}{% endfor %}
   {% assign pair_names = paired | map: "dvojice" | uniq %}
+  {% assign lazy = 'loading="lazy" decoding="async"' %}
   <div class="grid">
     {% assign pos = 0 %}
     {% for p in singles %}
     {% if p.velka %}{% assign pc = "big" %}{% assign pos = 0 %}{% else %}{% assign m = pos | modulo: 4 %}{% assign pc = "pos" | append: m %}{% assign pos = pos | plus: 1 %}{% endif %}
     {% capture cap %}{{ p.title }}{% if p.misto and p.misto != "" %}, {{ p.misto }}{% endif %}{% if p.rok and p.rok != "" %}, {{ p.rok }}{% endif %}{% endcapture %}
-    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-skup="{{ p.skupina | escape }}" data-pos="{{ p.umisteni | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
-      <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
+    <button type="button" class="tile photo" data-ratio="{{ p.pomer }}" data-serie="{{ p.serie | escape }}" data-skup="{{ p.skupina | escape }}" data-pos="{{ p.umisteni | escape }}" data-id="{{ p.image | split: "/" | last | remove: ".jpg" }}" data-src="{{ p.image | relative_url }}" aria-label="Zvětšit fotografii: {{ p.popis | default: p.title | escape }}">
+      {% include foto.html foto=p sizes="(max-width: 699px) 92vw, 45vw" atributy=lazy %}
       <span class="no">{{ cap | strip }}</span>
     </button>
     {% endfor %}
@@ -81,8 +83,8 @@ title: Úvod
     {% assign group = paired | where: "dvojice", name %}
     {% for p in group %}
     {% capture cap %}{{ p.title }}{% if p.misto and p.misto != "" %}, {{ p.misto }}{% endif %}{% if p.rok and p.rok != "" %}, {{ p.rok }}{% endif %}{% endcapture %}
-    <button type="button" class="tile photo{% if p.velka %} big{% endif %}" data-serie="{{ p.serie | escape }}" data-src="{{ p.image | relative_url }}" data-caption="{{ cap | strip | escape }}" aria-label="Zobrazit fotografii {{ p.title | escape }}">
-      <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
+    <button type="button" class="tile photo{% if p.velka %} big{% endif %}" data-serie="{{ p.serie | escape }}" data-id="{{ p.image | split: "/" | last | remove: ".jpg" }}" data-src="{{ p.image | relative_url }}" aria-label="Zvětšit fotografii: {{ p.popis | default: p.title | escape }}">
+      {% include foto.html foto=p sizes="(max-width: 699px) 92vw, 45vw" atributy=lazy %}
       <span class="no">{{ cap | strip }}</span>
     </button>
     {% endfor %}
@@ -93,11 +95,11 @@ title: Úvod
 <section class="section alt" id="basne">
   <div class="sec-head">
     <h2>Básně</h2>
-    <span class="label">{{ poems.size }} textů</span>
+    <p class="sec-meta"><span class="label">{{ poems.size }} textů</span> <a class="nahodna" data-nahodna href="{{ poems.first.url | relative_url }}">Náhodná báseň</a></p>
   </div>
   <ul class="poem-list">
     {% for p in poems %}
-    <li><a href="{{ p.url | relative_url }}"><span>{{ p.title }}</span></a></li>
+    <li><a href="{{ p.url | relative_url }}"><span class="nazev">{{ p.title }}</span></a></li>
     {% endfor %}
   </ul>
 </section>
@@ -122,12 +124,13 @@ title: Úvod
   </div>
 </section>
 
-<dialog class="lightbox" aria-label="Fotografie">
+<dialog class="lightbox" aria-label="Fotografie" tabindex="-1">
   <img class="lb-img" src="" alt="">
   <button type="button" class="lb-btn lb-close">Zavřít ✕</button>
+  <button type="button" class="lb-btn lb-share">Sdílet</button>
   <button type="button" class="lb-btn lb-prev" aria-label="Předchozí fotografie">←</button>
   <button type="button" class="lb-btn lb-next" aria-label="Další fotografie">→</button>
-  <p class="lb-cap"></p>
+  <p class="lb-cap" aria-live="polite"></p>
 </dialog>
 
 <!-- Počítadlo návštěv (GoatCounter) – statistiky vidí jen majitelka účtu -->
